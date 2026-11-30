@@ -86,7 +86,7 @@ python3 scripts/mcp-server.py                                # MCP server (stdio
 ```bash
 python3 scripts/verify-apk-integrity.py app.apk --expect-cert <sha256>
 python3 scripts/diff-apk.py old.apk new.apk --out diff.md    # what changed
-python3 scripts/check-parity.py                              # 206/206?
+python3 scripts/check-parity.py                              # 219/219?
 ```
 
 ## Report
@@ -102,7 +102,7 @@ python3 scripts/make-demo-svg.py                             # regenerate assets
 ## REA (parallel track)
 
 ```bash
-rea --version            # 6.10.1 here
+rea --version            # 7.0.0 here
 rea capabilities         # what this machine can do
 rea doctor               # when setup fails
 rea search <term>        # find the command for a job

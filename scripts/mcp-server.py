@@ -140,7 +140,15 @@ TOOLS = [
     ('modinfo_mine', 'Kernel module inventory: .modinfo key/values, __versions, signature trailer.',
      {'target': '.ko file'}),
     ('labview_mine', 'LabVIEW RSRC container: header, version, BDH/FPH heaps, sections.',
-     {'target': '.vi/.ctl/.llb file'}),
+     {'target': '.vi/.ctl/.llb file, or a host file embedding an RSRC container (e.g. a LabVIEW-built PE)'}),
+    ('deb_mine', 'Debian .deb package inventory: ar members, control fields, relationships, md5sums cross-check, data entries (never installs, never runs scripts).',
+     {'target': '.deb file'}),
+    ('esp_nvs_mine', 'ESP-IDF NVS partition decoder: pages, namespaces, live entries (read-only).',
+     {'target': 'NVS partition .bin file'}),
+    ('oci_mine', 'OCI image-layout directory reader: indexes, images, configs, layers with digest checks (no decompression, no registry).',
+     {'target': 'OCI image-layout directory'}),
+    ('vsix_mine', 'VS Code .vsix package reader: identity from both manifests, activation events, contributes, contents (never installs, never runs code).',
+     {'target': '.vsix file'}),
     ('gpu_mine', 'GPU code objects: PTX kernels, CUDA fatbin entries, ELF .nv_fatbin sections.',
      {'target': '.ptx/.fatbin/ELF file'}),
     ('wxapkg_mine', 'WeChat mini-program package inventory: members, offsets, sizes, encryption.',
@@ -203,6 +211,8 @@ SCRIPT = {
     'hap_mine': 'hap-mine.py', 'kernel_config_mine': 'kernel-config-mine.py',
     'modinfo_mine': 'modinfo-mine.py',
     'labview_mine': 'labview-mine.py', 'gpu_mine': 'gpu-mine.py',
+    'deb_mine': 'deb-mine.py', 'esp_nvs_mine': 'esp-nvs-mine.py',
+    'oci_mine': 'oci-mine.py', 'vsix_mine': 'vsix-mine.py',
     'wxapkg_mine': 'wxapkg-mine.py', 'signal_mine': 'signal-mine.py',
     'rizin_mine': 'rizin-mine.py', 'jeb_mine': 'jeb-mine.py',
     'hopper_mine': 'hopper-mine.py', 'ntfs_mine': 'ntfs-mine.py',
@@ -274,7 +284,7 @@ def handle(msg):
         return {'jsonrpc': '2.0', 'id': mid, 'result': {
             'protocolVersion': '2024-11-05',
             'capabilities': {'tools': {}},
-            'serverInfo': {'name': 'REAnything', 'version': '0.15.0'}}}
+            'serverInfo': {'name': 'REAnything', 'version': '0.16.0'}}}
     if method == 'ping':
         return {'jsonrpc': '2.0', 'id': mid, 'result': {}}
     if method == 'tools/list':

@@ -6,7 +6,7 @@
   "No copying proprietary code, strings, icons, or branding.",
   "See docs/safe-edge.md for the lawful edge of each."
  ],
- "description": "Mine-then-build reverse-engineering method: generic scripts, wave method, gap maps, and a verified parity map against REA 6.10.1.",
+ "description": "Mine-then-build reverse-engineering method: generic scripts, wave method, gap maps, and a verified parity map against REA 7.0.0.",
  "docs": [
   "docs/method.md",
   "docs/platforms.md",
@@ -98,6 +98,12 @@
   "kernel config",
   "rizin",
   "labview",
+  "deb",
+  "debian package",
+  "esp-idf nvs",
+  "oci image",
+  "vsix",
+  "vs code extension",
   "cuda fatbin",
   "ptx",
   "hopper",
@@ -125,10 +131,10 @@
  "name": "REAnything",
  "rea": {
   "check": "scripts/check-parity.py",
-  "commands_covered": 206,
-  "commands_total": 206,
+  "commands_covered": 219,
+  "commands_total": 219,
   "coverage_doc": "docs/rea-coverage.md",
-  "version": "6.10.1"
+  "version": "7.0.0"
  },
  "scripts": [
   {
@@ -810,11 +816,56 @@
   {
    "name": "labview-mine",
    "path": "scripts/labview-mine.py",
-   "purpose": "LabVIEW RSRC container: header, version, BDH/FPH heaps, sections.",
+   "purpose": "LabVIEW RSRC container: header, version, BDH/FPH heaps, sections; PE-scan fallback finds the container inside a host PE.",
    "inputs": [
     "vi",
     "ctl",
-    "llb"
+    "llb",
+    "exe"
+   ],
+   "outputs": [
+    "markdown evidence sheet"
+   ]
+  },
+  {
+   "name": "deb-mine",
+   "path": "scripts/deb-mine.py",
+   "purpose": "Debian .deb package inventory: ar members, epoch-split version, relationships, md5sums cross-check, data entries.",
+   "inputs": [
+    "deb"
+   ],
+   "outputs": [
+    "markdown evidence sheet"
+   ]
+  },
+  {
+   "name": "esp-nvs-mine",
+   "path": "scripts/esp-nvs-mine.py",
+   "purpose": "ESP-IDF NVS partition decoder: pages, namespaces, live entries (read-only).",
+   "inputs": [
+    "bin"
+   ],
+   "outputs": [
+    "markdown evidence sheet"
+   ]
+  },
+  {
+   "name": "oci-mine",
+   "path": "scripts/oci-mine.py",
+   "purpose": "OCI image-layout directory reader: indexes, images, configs, layers with digest checks (no decompression, no registry).",
+   "inputs": [
+    "oci-layout directory"
+   ],
+   "outputs": [
+    "markdown evidence sheet"
+   ]
+  },
+  {
+   "name": "vsix-mine",
+   "path": "scripts/vsix-mine.py",
+   "purpose": "VS Code .vsix package reader: identity from both manifests, activation events, contributes, contents.",
+   "inputs": [
+    "vsix"
    ],
    "outputs": [
     "markdown evidence sheet"
@@ -950,5 +1001,5 @@
   "templates/re-report.md",
   "templates/ai-analysis-prompt.md"
  ],
- "version": "0.15.0"
+ "version": "0.16.0"
 }

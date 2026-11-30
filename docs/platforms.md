@@ -4,7 +4,7 @@ One method, every platform. The waves, evidence tags, and gap ranking never
 change — only the **extract → mine** row changes per platform. Pick your
 platform, follow its row, and file findings the same way.
 
-REA coverage is stamped **REA 6.10.1, checked 2026-11-29** from
+REA coverage is stamped **REA 7.0.0, checked 2026-11-30** from
 `rea capabilities` + `docs/reference/supported-targets.md`. REA moves fast;
 re-check its docs when a row says "missing".
 

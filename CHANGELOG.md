@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.16.0 — 2026-11-30
+
+- REA moved to 7.0.0 since the 6.10.1 stamp: 219 commands (was 206),
+  13 new, 5 already covered by existing rows, 8 missing. All 8 are
+  now covered and `scripts/check-parity.py` is green on both
+  versions (206/206 on 6.10.1, 219/219 on 7.0.0) — the CI parity
+  gate passes again. New miners, each verified field-for-field
+  against REA 7.0.0's output on the same file: `deb-mine.py`
+  (ar + epoch-split version + relationships + md5sums cross-check;
+  real 7zip 23.01 .deb: 31 data entries, md5sums 19/19; zstd tars
+  via the `zstd` CLI), `esp-nvs-mine.py` (pure Python; seeded
+  CRC32 — plain CRC32 is rejected by REA, proven empirically;
+  v2 BLOB_IDX reassembly; 6 entries, all CRCs valid),
+  `oci-mine.py` (pure Python; no decompression, no registry;
+  layout + index + config + layer digests recomputed; 2 images,
+  amd64 + arm64), `vsix-mine.py` (pure Python; both manifests,
+  identity disagreements listed; the fixture's Id disagreement
+  `test.sample` vs `testpub.sample` is caught). `labview-mine.py`
+  gains the PE-scan fallback: a LabVIEW-built PE's RSRC is found
+  by magic scan (verified at offset 4096 in a test host; the old
+  `/tmp` fixture is rebuilt as `examples/make-test-labview.py`).
+  `quick-mine.py` routes all five (`.deb` → deb-mine,
+  `.vsix` → vsix-mine, NVS by header-CRC sniff, OCI layout
+  directories, RSRC embedded in a PE). MCP server grows to
+  73 tools; `method.json` records REA 7.0.0, 219/219, 75 scripts.
+  `config` and the two Ghidra-provider ops
+  (`define-native-data-types`, `list-procedures`) are covered as
+  doc rows — the latter two need Ghidra 12.x (our Ghidra 10.4 is
+  rejected by REA 7.0.0 with `unsupported_version`), documented
+  honestly rather than live-run.
+
 ## 0.15.0 — 2026-11-30
 
 - Rename re-method → REAnything (repo, README, docs, scripts, method.json,

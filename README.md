@@ -27,7 +27,7 @@ per platform (see `docs/platforms.md`).
 
 Every capability below is a script you can run, with a real target
 it was verified on. If a row says "ahead of REA", the gap was
-checked against REA 6.10.1 on 2026-11-29 (see `docs/rea-gaps.md`).
+checked against REA 7.0.0 on 2026-11-30 (see `docs/rea-gaps.md`).
 
 ### Android APK reverse engineering
 
@@ -151,7 +151,7 @@ runtime with Frida 17 — observe only, never modify.
 `scripts/quick-mine.py` detects any file and writes one dated
 Markdown report — static mine plus the right specialist miners
 (Go/Rust on ELF, C# on .NET, recovery on .pck). And
-`scripts/mcp-server.py` exposes all 46 miners as MCP tools, so
+`scripts/mcp-server.py` exposes all 73 miners as MCP tools, so
 any AI agent can call them the same way REA's MCP works.
 
 ### YARA rule matching
@@ -220,8 +220,9 @@ data/info ranges), the `vers` block decoded to its three digits,
 and BDH*/FPH* heap presence (verified on a hand-built valid
 fixture: format version 3, LabVIEW 21.0, BDH* + FPH* present, 3
 blocks / 3 sections, one zlib-compressed diagram section decoded
-26 bytes). PE-embedded RSRC (`RT_RCDATA`) is a stated
-limitation, not implemented.
+to 104 bytes). It also scans a host file — a LabVIEW-built PE
+carries its RSRC inside RT_RCDATA, and the miner finds the
+container at its offset (verified at offset 4096).
 
 ### GPU code objects
 
@@ -396,7 +397,7 @@ python3 scripts/decompile.py reference.apk --dry-run
 | `scripts/godot-mine.py` | Godot PCK miner: pack version, resource inventory by extension. |
 | `scripts/fw-mine.py` | Firmware triage: magic detection (uImage, SquashFS, bootimg, ...), entropy, strings. |
 | `scripts/dotnet-mine.py` | .NET assembly miner: metadata streams and table row counts. |
-| `scripts/mcp-server.py` | All 69 miners as MCP tools (stdio JSON-RPC) for any MCP client. |
+| `scripts/mcp-server.py` | All 73 miners as MCP tools (stdio JSON-RPC) for any MCP client. |
 | `scripts/native-mine.py` | Deep ELF inventory: header, sections, symbols, libraries, hardening flags. |
 | `scripts/disasm-mine.py` | Instruction analysis with Capstone: histogram, calls, branches, syscalls. |
 | `scripts/ghidra-mine.py` | Deep native analysis with Ghidra headless: function inventory + decompile. |
@@ -437,7 +438,11 @@ python3 scripts/decompile.py reference.apk --dry-run
 | `scripts/hap-mine.py` | HarmonyOS .hap bundle inventory: package, version, abilities. |
 | `scripts/kernel-config-mine.py` | Kernel build config: CONFIG_ counts by value and prefix. |
 | `scripts/modinfo-mine.py` | Kernel module inventory: .modinfo key/values, __versions, signature trailer. |
-| `scripts/labview-mine.py` | LabVIEW RSRC container: header, version, BDH/FPH heaps, sections. |
+| `scripts/labview-mine.py` | LabVIEW RSRC container: header, version, BDH/FPH heaps, sections; PE-scan fallback for LabVIEW-built PEs. |
+| `scripts/deb-mine.py` | Debian .deb package inventory: ar members, control fields, relationships, md5sums cross-check, data entries. |
+| `scripts/esp-nvs-mine.py` | ESP-IDF NVS partition decoder: pages, namespaces, live entries (read-only). |
+| `scripts/oci-mine.py` | OCI image-layout directory reader: indexes, images, configs, layers with digest checks (no decompression, no registry). |
+| `scripts/vsix-mine.py` | VS Code .vsix package reader: identity from both manifests, activation events, contributes, contents. |
 | `scripts/gpu-mine.py` | GPU code objects: PTX kernels, CUDA fatbin entries, ELF .nv_fatbin sections. |
 | `scripts/wxapkg-mine.py` | WeChat mini-program package inventory: members, offsets, sizes, encryption. |
 | `scripts/signal-mine.py` | Signal recording decode: sigrok UART decode of a VCD file. |
@@ -467,7 +472,7 @@ python3 scripts/decompile.py reference.apk --dry-run
 | `.github/workflows/verify.yml` | CI: every script runs on every push; parity map must stay complete. |
 | `docs/method.md` | The full method: waves, evidence tags, mining steps, gap ranking, report structure. |
 | `docs/platforms.md` | Platform matrix: Android, iOS, macOS, Windows, Linux, web, Electron/JS, .NET, Unity, Godot, ROMs, firmware, APIs, models, contracts — format, extract, REA coverage, tools. |
-| `docs/rea-gaps.md` | Honest inventory of what REA 6.10.1 does not cover (checked 2026-11-29) and how this method fills each gap. |
+| `docs/rea-gaps.md` | Honest inventory of what REA 7.0.0 does not cover (checked 2026-11-30) and how this method fills each gap. |
 | `docs/rea-coverage.md` | Parity map: every REA capability area mapped to this repo's cover, so nothing REA does is left out. |
 | `examples/ls-walkthrough.md` | Worked example: the full method on `/bin/ls`, real output, end to end. |
 | `examples/real-app-walkthrough.md` | Worked example: the full method on a real 25 MB Android app — triage, keyword mine, version diff, conclusions. |
@@ -501,7 +506,7 @@ a separate project (MIT) — install it from its own repo, not from here.
 
 | | REA | REAnything |
 |---|---|---|
-| Commands / areas | 206 commands, all mapped in `docs/rea-coverage.md` | parity map + self-check (`scripts/check-parity.py`, 206/206) |
+| Commands / areas | 219 commands, all mapped in `docs/rea-coverage.md` | parity map + self-check (`scripts/check-parity.py`, 219/219) |
 | iOS IPA target | none (only Mach-O/plist fragments) | `scripts/ipa-mine.py` |
 | .NET decompile | metadata + CIL only | `scripts/dotnet-mine.py` + `scripts/cil-mine.py` + **`scripts/csharp-mine.py` (real C# via ILSpy) — ahead of REA** |
 | EVM decompile | dispatch selectors only | **`scripts/evm-mine.py` (Heimdall: full Solidity) — ahead of REA** |
@@ -541,7 +546,11 @@ a separate project (MIT) — install it from its own repo, not from here.
 | Electron apps | `analyze-javascript-application` | `scripts/electron-mine.py` (asar inventory) + `scripts/js-mine.py` |
 | One-command triage | — | `scripts/quick-mine.py` |
 | APK tamper detection | signature inspection only | `scripts/verify-apk-integrity.py` (expected-cert comparison) |
-| LabVIEW RSRC | container header, version, blocks | `scripts/labview-mine.py` (RSRC header, vers 21.0, BDH/FPH heaps — no LabVIEW installed) — covered |
+| LabVIEW RSRC | container header, version, blocks | `scripts/labview-mine.py` (RSRC header, vers 21.0, BDH/FPH heaps — no LabVIEW installed; PE-scan fallback finds the container inside a LabVIEW-built PE) — covered |
+| Debian packages | ar + control + data inventory | `scripts/deb-mine.py` (verified on the real 7zip 23.01 .deb: 31 data entries, md5sums 19/19) — covered |
+| ESP-IDF NVS | partition decode | `scripts/esp-nvs-mine.py` (pure Python; seeded CRC32; verified on a hand-built fixture: 6 entries, all CRCs valid) — covered |
+| OCI image layouts | layout + index + config + layers | `scripts/oci-mine.py` (pure Python; no decompression, no registry; digest checks verified on a hand-built layout) — covered |
+| VS Code packages | both manifests + contents | `scripts/vsix-mine.py` (pure Python; identity disagreements listed; verified on a hand-built fixture) — covered |
 | GPU code objects | CUDA/HIP targets, kernels | `scripts/gpu-mine.py` (PTX + fatbin + ELF sections, no CUDA toolkit) — covered |
 | SASS disassembly | none — REA's own doc excludes it | neither has it (REA: "SASS disassembly... remain outside coverage") |
 | Mach-O function starts | ULEB128 starts + data-in-code | `scripts/macho-mine.py` (4 starts + 2 data entries on a hand-built ARM64 fixture; paging/coverage counters not implemented) — covered |
@@ -551,7 +560,7 @@ a separate project (MIT) — install it from its own repo, not from here.
 | Signal recordings | decoder annotations | `scripts/signal-mine.py` (sigrok-cli 0.7.2, UART decode verified) — covered |
 | RL environments | recorded session → env | `docs/rl-environments.md` (workflow) + `scripts/rl-env-mine.py` (manifest validator) — covered |
 | JEB client | engine-backed pseudocode | `scripts/jeb-mine.py` (drives caller-started JEB MCP, same as REA) — covered as BYO driver |
-| AI-agent ready | MCP server | `AGENTS.md` + `method.json` + `templates/ai-analysis-prompt.md` + MCP server (`scripts/mcp-server.py`, 69 tools) |
+| AI-agent ready | MCP server | `AGENTS.md` + `method.json` + `templates/ai-analysis-prompt.md` + MCP server (`scripts/mcp-server.py`, 73 tools) |
 | DRM / mods / backends | refuses (DISCLAIMER.md) | refuses too — safe edge in `docs/safe-edge.md` |
 
 Same target through both tools, side by side:
@@ -575,7 +584,7 @@ beyond Python):
 }
 ```
 
-69 tools, grouped by area — `quick_mine`, `static_mine`,
+73 tools, grouped by area — `quick_mine`, `static_mine`,
 `decompile`, `ipa_mine`, `pe_mine`, `macho_mine`, `js_mine`,
 `pyc_mine`, `wasm_mine`, `archive_mine`, `godot_mine`,
 `godot_decomp`, `godot_recover`, `fw_mine`, `fw_carve`,
@@ -589,6 +598,7 @@ beyond Python):
 `pe_overlay_mine`, `yara_mine`, `bflt_mine`, `ines_mine`,
 `uf2_mine`, `playwright_mine`, `provenance_mine`, `ips_mine`,
 `media_mine`, `hap_mine`, `kernel_config_mine`, `modinfo_mine`, `labview_mine`,
+`deb_mine`, `esp_nvs_mine`, `oci_mine`, `vsix_mine`,
 `gpu_mine`, `wxapkg_mine`, `signal_mine`, `rizin_mine`,
 `jeb_mine`, `hopper_mine`, `ntfs_mine`, `sea_mine`, `deno_mine`,
 `bun_mine`, `rl_env_mine`. Local-only, like

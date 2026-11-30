@@ -1,5 +1,15 @@
 # Roadmap
 
+## 0.16.0 — done (2026-11-30)
+
+- REA 7.0.0 audit: 219 commands, all 8 new ones covered (4 new
+  miners + 1 PE-scan extension + 3 doc rows). 75 scripts, MCP
+  73 tools, parity 219/219 on 7.0.0 and 206/206 on 6.10.1.
+  `docs/rea-coverage.md` re-stamped to REA 7.0.0; `docs/rea-gaps.md`
+  re-checked — all 8 gaps still open, none closed upstream.
+  The remaining program phases (website, skill bundle, release
+  automation, per-miner tests, SASS, PyPI prep) are still open.
+
 ## 0.14.0 — done (2026-11-29)
 
 - The user approved closing the last small lagging bits vs REA

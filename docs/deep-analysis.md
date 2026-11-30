@@ -383,3 +383,5 @@ Two environment lessons from installing all of this:
   marked **neither** in `docs/rea-coverage.md`. A SASS
   disassembler would need `nvdisasm` (CUDA-toolkit-only, not on
   this VM), so it cannot be built honestly anyway.
+  Re-checked against REA 7.0.0 (2026-11-30): still no SASS
+  command in the list; the row stays **neither**.
