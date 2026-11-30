@@ -1,0 +1,19 @@
+{
+  "description": "Reverse engineer anything: a mine-then-build method + tools for Android APK, iOS IPA, Windows PE, macOS Mach-O, JavaScript, .NET, firmware.",
+  "name": "reanything",
+  "owner": {
+    "name": "Shahid Ali",
+    "url": "https://github.com/reverseanything"
+  },
+  "plugins": [
+    {
+      "category": "development",
+      "description": "Reverse engineer anything: a mine-then-build method + tools for Android APK, iOS IPA, Windows PE, macOS Mach-O, JavaScript, .NET, firmware.",
+      "name": "reanything",
+      "source": {
+        "repo": "reverseanything/REAnything",
+        "source": "github"
+      }
+    }
+  ]
+}
