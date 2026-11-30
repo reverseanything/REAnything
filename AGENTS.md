@@ -42,10 +42,10 @@ It is not a bypass toolkit.
 ## File map
 
 - `scripts/` — the tools (each has `--help`). `scripts/mcp-server.py`
-  exposes all 69 miners as MCP tools over stdio.
+  exposes all 73 miners as MCP tools over stdio.
 - `docs/method.md` — the method. `docs/platforms.md` — what applies
   where. `docs/rea-gaps.md` — what REA cannot do. `docs/rea-coverage.md`
-  — the 206-command parity map. `docs/live-intercept.md` — own-traffic
+  — the 219-command parity map. `docs/live-intercept.md` — own-traffic
   capture. `docs/safe-edge.md` — the lawful edge. `docs/deep-analysis.md`
   — the deep tier: Ghidra, Capstone, Frida. `docs/byo-engines.md`
   — your options: Hopper/IDA bring-your-own, Dart (no tool exists).
