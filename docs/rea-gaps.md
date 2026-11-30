@@ -8,7 +8,10 @@ and use REA for it (see `docs/rea-coverage.md` for the full parity map).
 
 Re-checked against **REA 7.0.0 (2026-11-30)**: all 8 gaps still open;
 none closed upstream. The 7.0.0 audit added 8 new coverage rows to
-`docs/rea-coverage.md`, none of which touch these gaps.
+`docs/rea-coverage.md`, none of which touch these gaps. 0.21.0 fills
+the SASS row (it was "neither" in the coverage map — REA's doc
+excludes SASS, and neither side had it): `scripts/sass-mine.py`
+now inventories SASS sections and decodes them via nvdisasm.
 
 ## Corrections
 

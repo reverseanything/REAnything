@@ -26,14 +26,25 @@ Rizin, LabVIEW, RSRC, CUDA fatbin, PTX, JEB, wxapkg, NTFS, Node SEA,
 Deno compile, Bun compile, sigrok, UART decode, RL environment,
 environment manifest, signal recording, Bink, Bink 2, Vulkan pipeline
 cache, QUIC, HTTP/3, kernel module, modinfo, UnityFS decompression,
-Mach-O function starts, LC_FUNCTION_STARTS.
+Mach-O function starts, LC_FUNCTION_STARTS, SASS, SASS disassembly,
+nvdisasm, cuobjdump, CUDA cubin, fatbin, sm_80.
 
 ## GitHub About description (set in repo settings on publish)
 
 > Reverse engineer anything: a mine-then-build method + tools for
 > Android APK, iOS IPA, Windows PE, macOS Mach-O, JavaScript, .NET,
-> firmware. Pairs with REA — 206-command parity, one-command triage,
+> firmware. Pairs with REA — 219-command parity, one-command triage,
 > AI-agent ready. Free, MIT.
+
+## Website (GitHub Pages, free)
+
+`docs/index.md` is the landing page and `docs/_config.yml` is the
+Jekyll config (Cayman theme). Enable it in repo Settings → Pages →
+"Deploy from a branch" → main → `/docs` folder. The site then
+lives at <https://reverseanything.github.io/REAnything/>. Every
+`docs/*.md` file becomes a page, so the landing page links to all
+of them; keep the link table in `docs/index.md` in sync when a doc
+is added or renamed.
 
 ## GitHub topics (set in repo settings on publish, max 20)
 
@@ -74,6 +85,10 @@ binary-analysis, firmware, electron, dotnet
    search term of its own ("C# decompile", "EVM decompile",
    "Godot reverse engineering") that lands on the README heading
    for it.
+6. **SASS disassembly** — REA's own doc puts it outside coverage;
+   this repo does it (inventory in pure Python, decode via
+   nvdisasm). Anyone searching "SASS disassembly" or "CUDA cubin
+   reverse engineering" finds a gap REA leaves open and we fill.
 
 ## Rules
 

@@ -1,5 +1,54 @@
 # Roadmap
 
+## 0.22.0 — done (2026-11-30)
+
+- PyPI packaging prep (Phase 6): pyproject + package + layout
+  script + install test (29 tests). All six REA-level phases
+  are now done: website, skill bundle, release automation,
+  per-miner tests, SASS, PyPI prep. What still needs the
+  owner: enable GitHub Pages in repo settings, create the
+  first release tag in the web UI, create a PyPI account for
+  publishing. 1.0.0 criteria: (1) every platform row has a
+  miner or BYO workflow — met; (2) check-parity in CI against
+  latest REA — met; (3) first community miners merged — waits
+  on publishing + community.
+
+## 0.21.0 — done (2026-11-30)
+
+- SASS disassembly (Phase 5): `sass-mine.py`, real sm_80
+  cubin fixture, fatbin branch, 4 new tests (28 total).
+  The 11th ahead area — the coverage map no longer has a
+  "neither" row. Remaining program phase: PyPI prep.
+
+## 0.20.0 — done (2026-11-30)
+
+- Per-miner tests (Phase 4): 24 tests, CI step, testing doc.
+  Remaining program phases: SASS, PyPI prep.
+
+## 0.19.0 — done (2026-11-30)
+
+- Release automation (Phase 3): tag-triggered workflow +
+  releases doc. The first real release happens when the
+  parent creates the tag in the web UI. Remaining program
+  phases: per-miner tests, SASS, PyPI prep.
+
+## 0.18.0 — done (2026-11-30)
+
+- Agent skill bundle (Phase 2): canonical skill + references +
+  Claude/Codex/Cursor manifests, install doc. The forward link
+  from the website landing page (`docs/index.md`) now resolves.
+  Remaining program phases: release automation, per-miner
+  tests, SASS, PyPI prep.
+
+## 0.17.0 — done (2026-11-30)
+
+- Website (Phase 1): GitHub Pages from `docs/` — landing page
+  + Jekyll config, all links checked. Still needs the parent to
+  enable Pages in repo settings (main branch, `/docs` folder)
+  and to update the live About description to 219-command parity.
+  Remaining program phases: skill bundle, release automation,
+  per-miner tests, SASS, PyPI prep.
+
 ## 0.16.0 — done (2026-11-30)
 
 - REA 7.0.0 audit: 219 commands, all 8 new ones covered (4 new

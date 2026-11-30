@@ -60,7 +60,7 @@ Each row names the REA command or guide that does it.
 | Debian / NuGet / VSIX / OCI | package identity, deps, layers, digests | `inspect-nuget-nupkg`, REA deb/vsix/oci guides |
 | WASM | validation, sections, WAT forms | `inspect-wasm-artifact` (needs WABT) |
 | YARA matches | matching rules, tags, offsets | REA yara-matches guide (caller-supplied yara 4.x); ours: `scripts/yara-mine.py` (yara 4.5.0, rules caller-supplied) |
-| GPU code / assets | CUDA/HIP targets, kernels, DDS/GLB/KTX headers | `inspect-gpu-code-objects`, REA gpu guides; ours: `scripts/gpu-mine.py` (PTX + fatbin + ELF sections, no CUDA toolkit; SASS disassembly stays out for both sides — REA's own doc excludes it) |
+| GPU code / assets | CUDA/HIP targets, kernels, DDS/GLB/KTX headers | `inspect-gpu-code-objects`, REA gpu guides; ours: `scripts/gpu-mine.py` (PTX + fatbin + ELF sections, no CUDA toolkit) + `scripts/sass-mine.py` (SASS section inventory in pure Python + decode via nvdisasm/cuobjdump — REA's own doc excludes SASS, so this is ahead of REA) |
 | Media asset headers | Ogg/RIFF/Bink/pipeline-cache headers | REA media-asset-headers doc; ours: `scripts/media-mine.py` (RIFF/WAV + Ogg + Bink 2 + Vulkan pipeline cache, verified on hand-built fixtures) |
 | Apple IPS crashes | threads, images, registers, crash classes | `inspect-apple-ips`; ours: `scripts/ips-mine.py` (crash class, threads, images) |
 | SQLite databases | tables, columns, rows (snapshot) | `inspect-sqlite-database`; ours: `scripts/sqlite-mine.py` (stdlib only, never contents) |
