@@ -1,0 +1,39 @@
+# Engines — which native engines this repo can use
+
+The deep tier runs on free engines by default. If you own a
+commercial one, point it here and the method accepts its output.
+Nothing here is required — every row with a free default works
+without a licence.
+
+```yaml
+# Ghidra — free, open-source. The default deep engine.
+# Download: github.com/NationalSecurityAgency/ghidra/releases
+# Needs JDK 17+ (Ghidra 10.4).
+ghidra_home: ~/workspace/app-venture/tools/ghidra_10.4_PUBLIC
+java_home: ~/opt/jdk-17.0.20.1+1
+
+# Hopper — macOS-only, commercial. Cannot run on this Linux VM.
+# If you have a Mac with Hopper, export the disassembly
+# (File > Export) and feed the function list to the same report
+# templates as [DEC-TARGET] findings. No script reads Hopper
+# output directly — its export format is not stable text.
+hopper_home: null
+
+# IDA Pro — commercial. Cannot run here without a licence.
+# If you own IDA: File > Produce file > Create ASM file, then run
+#   python3 scripts/ida-mine.py exported.asm
+# That inventories the export the same way ghidra-mine inventories
+# a Ghidra analysis.
+ida_home: null
+
+# ILSpy — free. Real C# decompilation.
+#   dotnet tool install -g ilspycmd --version 8.2.0.7535
+ilspycmd: ~/.dotnet/tools/ilspycmd
+dotnet_root: ~/.dotnet
+
+# Heimdall — free. EVM decompilation.
+heimdall: ~/workspace/app-venture/tools/heimdall
+
+# GDRE / gdsdecomp — free. Godot script decompilation.
+gdre: ~/workspace/app-venture/tools/GDRE_tools
+```
