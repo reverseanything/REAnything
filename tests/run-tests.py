@@ -4,10 +4,11 @@
 Builds fixtures with the repo's own `examples/make-test-*.py`
 builders plus small stdlib fixtures, runs each miner as a
 subprocess, and asserts on stable fields of its report. No
-network, no REA, no paid tool — except `test_check_parity`,
-which needs `rea` on PATH (skipped when absent), and
-`test_unity_mine`, which needs UnityPy (skipped when absent;
-CI installs it).
+REA, no paid tool — except `test_check_parity`, which needs
+`rea` on PATH (skipped when absent), and `test_unity_mine`,
+which needs UnityPy (skipped when absent; CI installs it).
+`test_pypi_layout` lets pip fetch the setuptools build backend
+from PyPI (build isolation); every other test is network-free.
 
 Usage:
     python3 tests/run-tests.py [--keep-tmp]
@@ -328,9 +329,16 @@ def test_js_mine(f):
 
 
 def test_static_mine(f):
-    rc, out = miner("static-mine.py", "/bin/ls", "--keywords", "version")
+    # Deterministic fixture: /bin/ls differs per machine (GNU ls vs
+    # the Rust coreutils multicall binary on GitHub runners), so exact
+    # keyword counts must never depend on a system binary. This file
+    # has exactly 3 strings containing "version" (case-insensitive).
+    kw = os.path.join(os.path.dirname(f["deb"]), "kw.bin")
+    with open(kw, "wb") as fh:
+        fh.write(b"version 1.0\x00VERSION string\x00no-match here\x00myversioned\x00")
+    rc, out = miner("static-mine.py", kw, "--keywords", "version")
     check(rc == 0, "static-mine exit", out)
-    check("| keywords | version | 8 |" in out, "keyword hits", out)
+    check("| keywords | version | 3 |" in out, "keyword hits", out)
 
 
 def test_quick_mine_routes_deb(f):
@@ -450,7 +458,11 @@ def test_pypi_layout(f):
                                         "make-pypi-layout.sh")])
     check(rc == 0, "layout script exit", out)
     rc, out = run([PY, "-m", "pip", "install", "--no-deps",
-                   "--no-build-isolation", "--target", tmp, REPO])
+                   "--target", tmp, REPO])
+    # NB: no --no-build-isolation — pip builds in isolation and
+    # fetches the setuptools backend itself. The flag used to assume
+    # setuptools was pre-installed, which the GitHub runner's
+    # Python 3.12 does not have (CI run #33 failed on exactly this).
     check(rc == 0, "pip install exit", out)
     env = dict(os.environ, PYTHONPATH=tmp)
     exe = os.path.join(tmp, "bin", "reanything")
