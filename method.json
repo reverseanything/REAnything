@@ -1,1005 +1,1021 @@
 {
- "boundaries": [
-  "No DRM, licence-check, or anti-cheat bypass.",
-  "No modded builds or re-signing someone else's app.",
-  "No intercepting, probing, or replaying against someone else's backend.",
-  "No copying proprietary code, strings, icons, or branding.",
-  "See docs/safe-edge.md for the lawful edge of each."
- ],
- "description": "Mine-then-build reverse-engineering method: generic scripts, wave method, gap maps, and a verified parity map against REA 7.0.0.",
- "docs": [
-  "docs/method.md",
-  "docs/platforms.md",
-  "docs/rea-gaps.md",
-  "docs/rea-coverage.md",
-  "docs/live-intercept.md",
-  "docs/safe-edge.md",
-  "docs/first-mine.md",
-  "docs/cheatsheet.md",
-  "docs/seo.md",
-  "docs/faq.md",
-  "docs/roadmap.md",
-  "docs/deep-analysis.md",
-  "docs/byo-engines.md",
-  "docs/rl-environments.md"
- ],
- "evidence_tags": [
-  "DEC-TARGET",
-  "DEC-PIPE",
-  "LAYOUT",
-  "STRINGS",
-  "ASSET",
-  "WEB",
-  "INFERRED"
- ],
- "examples": [
-  "examples/ls-walkthrough.md",
-  "examples/real-app-walkthrough.md",
-  "examples/rea-vs-us.md"
- ],
- "keywords": [
-  "reverse engineering",
-  "reverse engineer anything",
-  "reanything",
-  "rea",
-  "mcp",
-  "apk decompile",
-  "aab",
-  "jadx",
-  "frida",
-  "ghidra",
-  "ios ipa",
-  "windows pe",
-  "macos mach-o",
-  "javascript",
-  "electron",
-  "dotnet",
-  "csharp decompile",
-  "il2cpp",
-  "flutter",
-  "firmware",
-  "binary analysis",
-  "android",
-  "ios",
-  "evm",
-  "solidity",
-  "godot",
-  "unity",
-  "go binary",
-  "rust binary",
-  "erlang beam",
-  "sqlite",
-  "sbom",
-  "cyclonedx",
-  "maven",
-  "uimage",
-  "pe overlay",
-  "elf notes",
-  "ai model",
-  "gguf",
-  "safetensors",
-  "har",
-  "pcap",
-  "yara",
-  "bflt",
-  "ines",
-  "nes rom",
-  "uf2",
-  "playwright trace",
-  "slsa",
-  "provenance",
-  "apple ips",
-  "crash log",
-  "ogg",
-  "riff",
-  "wav",
-  "harmonyos",
-  "hap",
-  "kernel config",
-  "rizin",
-  "labview",
-  "deb",
-  "debian package",
-  "esp-idf nvs",
-  "oci image",
-  "vsix",
-  "vs code extension",
-  "cuda fatbin",
-  "ptx",
-  "hopper",
-  "jeb",
-  "wxapkg",
-  "ntfs",
-  "node sea",
-  "deno compile",
-  "bun compile",
-  "sigrok",
-  "uart decode",
-  "rl environment",
-  "environment manifest",
-  "bink",
-  "bink 2",
-  "vulkan pipeline cache",
-  "quic",
-  "http/3",
-  "kernel module",
-  "modinfo",
-  "unityfs decompression",
-  "mach-o function starts",
-  "lc_function_starts"
- ],
- "name": "REAnything",
- "rea": {
-  "check": "scripts/check-parity.py",
-  "commands_covered": 219,
-  "commands_total": 219,
-  "coverage_doc": "docs/rea-coverage.md",
-  "version": "7.0.0"
- },
- "scripts": [
-  {
-   "inputs": [
-    "any file"
-   ],
-   "name": "quick-mine",
-   "outputs": [
-    "reports/<name>-<date>.md"
-   ],
-   "path": "scripts/quick-mine.py",
-   "purpose": "One-command triage: detect a file, run the right miners, write a dated report."
-  },
-  {
-   "inputs": [
-    "apk",
+  "boundaries": [
+    "No DRM, licence-check, or anti-cheat bypass.",
+    "No modded builds or re-signing someone else's app.",
+    "No intercepting, probing, or replaying against someone else's backend.",
+    "No copying proprietary code, strings, icons, or branding.",
+    "See docs/safe-edge.md for the lawful edge of each."
+  ],
+  "description": "Mine-then-build reverse-engineering method: generic scripts, wave method, gap maps, and a verified parity map against REA 7.0.0.",
+  "docs": [
+    "docs/method.md",
+    "docs/platforms.md",
+    "docs/rea-gaps.md",
+    "docs/rea-coverage.md",
+    "docs/live-intercept.md",
+    "docs/safe-edge.md",
+    "docs/first-mine.md",
+    "docs/cheatsheet.md",
+    "docs/seo.md",
+    "docs/faq.md",
+    "docs/roadmap.md",
+    "docs/deep-analysis.md",
+    "docs/byo-engines.md",
+    "docs/rl-environments.md",
+    "docs/index.md",
+    "docs/agent-skills.md",
+    "docs/releases.md",
+    "docs/testing.md",
+    "docs/pypi.md"
+  ],
+  "evidence_tags": [
+    "DEC-TARGET",
+    "DEC-PIPE",
+    "LAYOUT",
+    "STRINGS",
+    "ASSET",
+    "WEB",
+    "INFERRED"
+  ],
+  "examples": [
+    "examples/ls-walkthrough.md",
+    "examples/real-app-walkthrough.md",
+    "examples/rea-vs-us.md"
+  ],
+  "keywords": [
+    "reverse engineering",
+    "reverse engineer anything",
+    "reanything",
+    "rea",
+    "mcp",
+    "apk decompile",
     "aab",
-    "xapk",
-    "apkm"
-   ],
-   "name": "decompile",
-   "outputs": [
-    "decompiled sources"
-   ],
-   "path": "scripts/decompile.py",
-   "purpose": "Batch JADX decompiler for Android APKs/bundles. Resumable, smallest-first."
-  },
-  {
-   "inputs": [
-    "any binary"
-   ],
-   "name": "static-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/static-mine.py",
-   "purpose": "Generic static miner for any binary: type, size, hash, string stats, keyword hit counts."
-  },
-  {
-   "inputs": [
-    "ipa"
-   ],
-   "name": "ipa-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/ipa-mine.py",
-   "purpose": "iOS IPA miner: Info.plist, bundle inventory, Mach-O check, keyword counts. Fills REA's biggest gap."
-  },
-  {
-   "inputs": [
-    "apk"
-   ],
-   "name": "verify-apk-integrity",
-   "outputs": [
-    "markdown integrity report"
-   ],
-   "path": "scripts/verify-apk-integrity.py",
-   "purpose": "APK tamper detection: signature schemes, signer cert SHA-256, expected-cert comparison."
-  },
-  {
-   "inputs": [
-    "old.apk",
-    "new.apk"
-   ],
-   "name": "diff-apk",
-   "outputs": [
-    "markdown diff report"
-   ],
-   "path": "scripts/diff-apk.py",
-   "purpose": "Diff two APK versions: added/removed/changed files, size deltas, signer comparison."
-  },
-  {
-   "inputs": [
-    "old file",
-    "new file"
-   ],
-   "name": "diff-bin",
-   "outputs": [
-    "markdown diff report"
-   ],
-   "path": "scripts/diff-bin.py",
-   "purpose": "Diff two versions of any binary: size, entropy, string-pool delta (counts only)."
-  },
-  {
-   "inputs": [
-    "exe",
-    "dll",
-    "sys"
-   ],
-   "name": "pe-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/pe-mine.py",
-   "purpose": "Windows PE miner: machine, sections, import DLL names."
-  },
-  {
-   "inputs": [
-    "macho binary"
-   ],
-   "name": "macho-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/macho-mine.py",
-   "purpose": "macOS Mach-O miner: CPU, file type, load commands, linked dylibs, LC_FUNCTION_STARTS + LC_DATA_IN_CODE."
-  },
-  {
-   "inputs": [
-    "js",
-    "mjs",
-    "cjs"
-   ],
-   "name": "js-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/js-mine.py",
-   "purpose": "JavaScript bundle miner: lines, minification signal, import/export/require counts."
-  },
-  {
-   "inputs": [
-    "pyc"
-   ],
-   "name": "pyc-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/pyc-mine.py",
-   "purpose": "Python bytecode miner: code-object tree, definitions, imports."
-  },
-  {
-   "inputs": [
-    "zip",
-    "tar",
-    "deb",
-    "ar"
-   ],
-   "name": "archive-mine",
-   "outputs": [
-    "markdown inventory sheet"
-   ],
-   "path": "scripts/archive-mine.py",
-   "purpose": "Container inventory: zip, tar, deb, ar members and sizes."
-  },
-  {
-   "inputs": [
-    "wasm"
-   ],
-   "name": "wasm-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/wasm-mine.py",
-   "purpose": "WebAssembly miner: sections, imports, exports, function counts."
-  },
-  {
-   "inputs": [
-    "pck"
-   ],
-   "name": "godot-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/godot-mine.py",
-   "purpose": "Godot PCK miner: pack version, resource inventory by extension."
-  },
-  {
-   "inputs": [
-    "firmware image"
-   ],
-   "name": "fw-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/fw-mine.py",
-   "purpose": "Firmware triage: magic detection, entropy, strings."
-  },
-  {
-   "inputs": [
-    "dll",
-    "exe"
-   ],
-   "name": "dotnet-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/dotnet-mine.py",
-   "purpose": ".NET assembly miner: metadata streams and table row counts."
-  },
-  {
-   "inputs": [
-    "elf"
-   ],
-   "name": "native-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/native-mine.py",
-   "purpose": "Deep ELF inventory: header, sections, symbols, libraries, hardening flags."
-  },
-  {
-   "inputs": [
-    "elf"
-   ],
-   "name": "disasm-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/disasm-mine.py",
-   "purpose": "Instruction analysis with Capstone: histogram, calls, branches, syscalls."
-  },
-  {
-   "inputs": [
-    "binary"
-   ],
-   "name": "ghidra-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/ghidra-mine.py",
-   "purpose": "Deep native analysis with Ghidra headless: function inventory + decompile."
-  },
-  {
-   "inputs": [
-    "pid or command"
-   ],
-   "name": "frida-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/frida-mine.py",
-   "purpose": "Runtime inventory with Frida 17: loaded modules, exports (enumerate only)."
-  },
-  {
-   "inputs": [
-    "global-metadata.dat"
-   ],
-   "name": "il2cpp-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/il2cpp-mine.py",
-   "purpose": "IL2CPP metadata inventory: version, methods, types, assemblies."
-  },
-  {
-   "inputs": [
-    "asar"
-   ],
-   "name": "electron-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/electron-mine.py",
-   "purpose": "Electron asar inventory: files, sizes, extension counts."
-  },
-  {
-   "inputs": [
-    "so",
-    "app file"
-   ],
-   "name": "dart-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/dart-mine.py",
-   "purpose": "Flutter/Dart triage: markers, Dart VM version."
-  },
-  {
-   "inputs": [
-    "dll",
-    "exe"
-   ],
-   "name": "cil-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/cil-mine.py",
-   "purpose": ".NET CIL opcode inventory: method bodies decoded, histogram."
-  },
-  {
-   "inputs": [
-    "dll",
-    "exe"
-   ],
-   "name": "csharp-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/csharp-mine.py",
-   "purpose": "Real C# decompilation with ILSpy: types, methods, lines."
-  },
-  {
-   "inputs": [
-    "wasm"
-   ],
-   "name": "wasm-decomp",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/wasm-decomp.py",
-   "purpose": "WebAssembly decompilation with wabt: functions, lines."
-  },
-  {
-   "inputs": [
-    "firmware image"
-   ],
-   "name": "fw-carve",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/fw-carve.py",
-   "purpose": "Firmware carving with binwalk: signatures, carved files."
-  },
-  {
-   "inputs": [
-    "hex bytecode"
-   ],
-   "name": "evm-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/evm-mine.py",
-   "purpose": "EVM bytecode decompilation with Heimdall: functions, lines."
-  },
-  {
-   "inputs": [
-    "gdc",
-    "gdsc"
-   ],
-   "name": "godot-decomp",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/godot-decomp.py",
-   "purpose": "GDScript decompilation with GDRE Tools: functions, lines."
-  },
-  {
-   "inputs": [
-    "asm export"
-   ],
-   "name": "ida-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/ida-mine.py",
-   "purpose": "Function inventory from an IDA Pro .asm export (bring-your-own IDA)."
-  },
-  {
-   "inputs": [
-    "stdio JSON-RPC"
-   ],
-   "name": "mcp-server",
-   "outputs": [
-    "JSON-RPC responses"
-   ],
-   "path": "scripts/mcp-server.py",
-   "purpose": "All 29 miners as MCP tools over stdio JSON-RPC."
-  },
-  {
-   "inputs": [
-    "rea --help",
-    "docs/rea-coverage.md"
-   ],
-   "name": "check-parity",
-   "outputs": [
-    "covered/missing counts, exit 0 when complete"
-   ],
-   "path": "scripts/check-parity.py",
-   "purpose": "Self-audit: proves docs/rea-coverage.md mentions every live REA command."
-  },
-  {
-   "inputs": [
-    "quick-mine output"
-   ],
-   "name": "make-demo-svg",
-   "outputs": [
-    "assets/demo.svg"
-   ],
-   "path": "scripts/make-demo-svg.py",
-   "purpose": "Regenerate the README demo terminal from a real quick-mine run."
-  },
-  {
-   "inputs": [
-    "pck"
-   ],
-   "name": "godot-recover",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/godot-recover.py",
-   "purpose": "Full Godot project recovery with GDRE Tools: files, scripts."
-  },
-  {
-   "inputs": [
-    "aab"
-   ],
-   "name": "aab-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/aab-mine.py",
-   "purpose": "Android App Bundle inventory: package, version, modules, dex, ABIs."
-  },
-  {
-   "inputs": [
-    "har"
-   ],
-   "name": "har-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/har-mine.py",
-   "purpose": "HTTP Archive inventory: hosts, methods, statuses, slowest request."
-  },
-  {
-   "inputs": [
-    "pcap"
-   ],
-   "name": "pcap-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/pcap-mine.py",
-   "purpose": "Packet capture inventory: protocols, endpoints, DNS, TLS SNI, QUIC long headers."
-  },
-  {
-   "inputs": [
+    "jadx",
+    "frida",
+    "ghidra",
+    "ios ipa",
+    "windows pe",
+    "macos mach-o",
+    "javascript",
+    "electron",
+    "dotnet",
+    "csharp decompile",
+    "il2cpp",
+    "flutter",
+    "firmware",
+    "binary analysis",
+    "android",
+    "ios",
+    "evm",
+    "solidity",
+    "godot",
+    "unity",
+    "go binary",
+    "rust binary",
+    "erlang beam",
+    "sqlite",
+    "sbom",
+    "cyclonedx",
+    "maven",
+    "uimage",
+    "pe overlay",
+    "elf notes",
+    "ai model",
+    "gguf",
     "safetensors",
-    "gguf"
-   ],
-   "name": "model-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/model-mine.py",
-   "purpose": "AI model artifact inventory: tensors, dtypes, parameters."
-  },
-  {
-   "inputs": [
-    "unity3d",
-    "ab",
-    "bundle"
-   ],
-   "name": "unity-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/unity-mine.py",
-   "purpose": "Unity AssetBundle inventory with UnityPy: objects by type; native UnityFS container read with block decompression + member reads."
-  },
-  {
-   "inputs": [
-    "go binary"
-   ],
-   "name": "go-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/go-mine.py",
-   "purpose": "Go binary buildinfo: Go version, main module, dependencies, build settings."
-  },
-  {
-   "inputs": [
-    "rust binary (ELF)"
-   ],
-   "name": "rust-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/rust-mine.py",
-   "purpose": "Rust binary inventory: rustc version from .comment, .rustc crate hash."
-  },
-  {
-   "inputs": [
-    "beam"
-   ],
-   "name": "beam-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/beam-mine.py",
-   "purpose": "Erlang BEAM inventory: chunks, atoms, exports, imports."
-  },
-  {
-   "inputs": [
-    "db",
-    "sqlite"
-   ],
-   "name": "sqlite-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/sqlite-mine.py",
-   "purpose": "SQLite database inventory: tables, columns, row counts (never contents)."
-  },
-  {
-   "inputs": [
-    "json"
-   ],
-   "name": "sbom-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/sbom-mine.py",
-   "purpose": "CycloneDX SBOM inventory: components by type and ecosystem, licenses."
-  },
-  {
-   "inputs": [
-    "xml"
-   ],
-   "name": "maven-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/maven-mine.py",
-   "purpose": "Maven metadata/POM inventory: coordinates, versions, dependencies."
-  },
-  {
-   "inputs": [
-    "firmware image"
-   ],
-   "name": "uimage-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/uimage-mine.py",
-   "purpose": "uImage (U-Boot) header facts: OS, arch, type, compression, addresses."
-  },
-  {
-   "inputs": [
-    "elf"
-   ],
-   "name": "elf-notes-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/elf-notes-mine.py",
-   "purpose": "ELF notes, debug-link, unwind: build ID, ABI tags, .eh_frame."
-  },
-  {
-   "inputs": [
-    "exe",
-    "dll"
-   ],
-   "name": "pe-overlay-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/pe-overlay-mine.py",
-   "purpose": "PE overlay: bytes after the last section, size + fingerprint."
-  },
-  {
-   "inputs": [
-    "any file",
-    "yara rules"
-   ],
-   "name": "yara-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/yara-mine.py",
-   "purpose": "YARA rule matches: rule names, tags, offsets (rules are caller-supplied)."
-  },
-  {
-   "inputs": [
-    "bflt"
-   ],
-   "name": "bflt-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/bflt-mine.py",
-   "purpose": "bFLT executable header: revision, entry, segments, relocations."
-  },
-  {
-   "inputs": [
-    "nes"
-   ],
-   "name": "ines-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/ines-mine.py",
-   "purpose": "iNES / NES 2.0 ROM header: mapper, PRG/CHR sizes, regions."
-  },
-  {
-   "inputs": [
-    "uf2"
-   ],
-   "name": "uf2-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/uf2-mine.py",
-   "purpose": "UF2 container inventory: blocks, families, regions, numbering."
-  },
-  {
-   "inputs": [
-    "trace zip"
-   ],
-   "name": "playwright-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/playwright-mine.py",
-   "purpose": "Playwright trace inventory: events, actions, network requests."
-  },
-  {
-   "inputs": [
-    "json"
-   ],
-   "name": "provenance-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/provenance-mine.py",
-   "purpose": "SLSA build provenance: builder, materials, subjects, level."
-  },
-  {
-   "inputs": [
-    "ips"
-   ],
-   "name": "ips-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/ips-mine.py",
-   "purpose": "Apple IPS crash log: crash class, threads, images, registers."
-  },
-  {
-   "inputs": [
-    "wav",
+    "har",
+    "pcap",
+    "yara",
+    "bflt",
+    "ines",
+    "nes rom",
+    "uf2",
+    "playwright trace",
+    "slsa",
+    "provenance",
+    "apple ips",
+    "crash log",
     "ogg",
-    "bk2",
-    "vulkan pipeline cache"
-   ],
-   "name": "media-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/media-mine.py",
-   "purpose": "Media asset headers: RIFF/WAV chunks, Ogg pages, Bink 2 video, Vulkan pipeline cache."
-  },
-  {
-   "inputs": [
-    "hap"
-   ],
-   "name": "hap-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/hap-mine.py",
-   "purpose": "HarmonyOS .hap bundle inventory: package, version, abilities."
-  },
-  {
-   "inputs": [
-    "kernel config"
-   ],
-   "name": "kernel-config-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/kernel-config-mine.py",
-   "purpose": "Kernel build config: CONFIG_ counts by value and prefix."
-  },
-  {
-   "inputs": [
-    ".ko file"
-   ],
-   "name": "modinfo-mine",
-   "outputs": [
-    "markdown evidence sheet"
-   ],
-   "path": "scripts/modinfo-mine.py",
-   "purpose": "Kernel module inventory: .modinfo key/values, __versions, signature trailer."
-  },
-  {
-   "name": "labview-mine",
-   "path": "scripts/labview-mine.py",
-   "purpose": "LabVIEW RSRC container: header, version, BDH/FPH heaps, sections; PE-scan fallback finds the container inside a host PE.",
-   "inputs": [
-    "vi",
-    "ctl",
-    "llb",
-    "exe"
-   ],
-   "outputs": [
-    "markdown evidence sheet"
-   ]
-  },
-  {
-   "name": "deb-mine",
-   "path": "scripts/deb-mine.py",
-   "purpose": "Debian .deb package inventory: ar members, epoch-split version, relationships, md5sums cross-check, data entries.",
-   "inputs": [
-    "deb"
-   ],
-   "outputs": [
-    "markdown evidence sheet"
-   ]
-  },
-  {
-   "name": "esp-nvs-mine",
-   "path": "scripts/esp-nvs-mine.py",
-   "purpose": "ESP-IDF NVS partition decoder: pages, namespaces, live entries (read-only).",
-   "inputs": [
-    "bin"
-   ],
-   "outputs": [
-    "markdown evidence sheet"
-   ]
-  },
-  {
-   "name": "oci-mine",
-   "path": "scripts/oci-mine.py",
-   "purpose": "OCI image-layout directory reader: indexes, images, configs, layers with digest checks (no decompression, no registry).",
-   "inputs": [
-    "oci-layout directory"
-   ],
-   "outputs": [
-    "markdown evidence sheet"
-   ]
-  },
-  {
-   "name": "vsix-mine",
-   "path": "scripts/vsix-mine.py",
-   "purpose": "VS Code .vsix package reader: identity from both manifests, activation events, contributes, contents.",
-   "inputs": [
-    "vsix"
-   ],
-   "outputs": [
-    "markdown evidence sheet"
-   ]
-  },
-  {
-   "name": "gpu-mine",
-   "path": "scripts/gpu-mine.py",
-   "purpose": "GPU code objects: PTX kernels, CUDA fatbin entries, ELF .nv_fatbin sections.",
-   "inputs": [
+    "riff",
+    "wav",
+    "harmonyos",
+    "hap",
+    "kernel config",
+    "rizin",
+    "labview",
+    "deb",
+    "debian package",
+    "esp-idf nvs",
+    "oci image",
+    "vsix",
+    "vs code extension",
+    "cuda fatbin",
     "ptx",
-    "fatbin",
-    "elf"
-   ],
-   "outputs": [
-    "markdown evidence sheet"
-   ]
+    "hopper",
+    "jeb",
+    "wxapkg",
+    "ntfs",
+    "node sea",
+    "deno compile",
+    "bun compile",
+    "sigrok",
+    "uart decode",
+    "rl environment",
+    "environment manifest",
+    "bink",
+    "bink 2",
+    "vulkan pipeline cache",
+    "quic",
+    "http/3",
+    "kernel module",
+    "modinfo",
+    "unityfs decompression",
+    "mach-o function starts",
+    "lc_function_starts"
+  ],
+  "name": "REAnything",
+  "rea": {
+    "check": "scripts/check-parity.py",
+    "commands_covered": 219,
+    "commands_total": 219,
+    "coverage_doc": "docs/rea-coverage.md",
+    "version": "7.0.0"
   },
-  {
-   "name": "wxapkg-mine",
-   "path": "scripts/wxapkg-mine.py",
-   "purpose": "WeChat mini-program package inventory: members, offsets, sizes, encryption.",
-   "inputs": [
-    "wxapkg"
-   ],
-   "outputs": [
-    "markdown evidence sheet"
-   ]
-  },
-  {
-   "name": "signal-mine",
-   "path": "scripts/signal-mine.py",
-   "purpose": "Signal recording decode: sigrok UART decode of a VCD file.",
-   "inputs": [
-    "vcd"
-   ],
-   "outputs": [
-    "markdown evidence sheet"
-   ]
-  },
-  {
-   "name": "rizin-mine",
-   "path": "scripts/rizin-mine.py",
-   "purpose": "Rizin function inventory: functions, sizes, cross-check vs Ghidra count.",
-   "inputs": [
-    "elf"
-   ],
-   "outputs": [
-    "markdown evidence sheet"
-   ]
-  },
-  {
-   "name": "jeb-mine",
-   "path": "scripts/jeb-mine.py",
-   "purpose": "JEB client probe: drives a caller-started JEB MCP server (BYO licence).",
-   "inputs": [
-    "jeb mcp url"
-   ],
-   "outputs": [
-    "markdown evidence sheet"
-   ]
-  },
-  {
-   "name": "hopper-mine",
-   "path": "scripts/hopper-mine.py",
-   "purpose": "Hopper export inventory: procedures, instructions, symbols (BYO Hopper).",
-   "inputs": [
-    "hopper export"
-   ],
-   "outputs": [
-    "markdown evidence sheet"
-   ]
-  },
-  {
-   "name": "ntfs-mine",
-   "path": "scripts/ntfs-mine.py",
-   "purpose": "NTFS volume inventory: $MFT records, filenames, sizes (never contents).",
-   "inputs": [
-    "ntfs image"
-   ],
-   "outputs": [
-    "markdown evidence sheet"
-   ]
-  },
-  {
-   "name": "sea-mine",
-   "path": "scripts/sea-mine.py",
-   "purpose": "Node SEA standalone inventory: embedded blob, assets, fuse flags.",
-   "inputs": [
-    "sea binary"
-   ],
-   "outputs": [
-    "markdown evidence sheet"
-   ]
-  },
-  {
-   "name": "deno-mine",
-   "path": "scripts/deno-mine.py",
-   "purpose": "Deno compile standalone inventory: SUI note, entrypoint, VFS files.",
-   "inputs": [
-    "deno binary"
-   ],
-   "outputs": [
-    "markdown evidence sheet"
-   ]
-  },
-  {
-   "name": "bun-mine",
-   "path": "scripts/bun-mine.py",
-   "purpose": "Bun --compile standalone inventory: .bun section, module table, entry.",
-   "inputs": [
-    "bun binary"
-   ],
-   "outputs": [
-    "markdown evidence sheet"
-   ]
-  },
-  {
-   "name": "rl-env-mine",
-   "path": "scripts/rl-env-mine.py",
-   "purpose": "RL environment manifest validator: tools, records, template rules.",
-   "inputs": [
-    "json"
-   ],
-   "outputs": [
-    "markdown evidence sheet"
-   ]
-  }
- ],
- "templates": [
-  "templates/mining-wave.md",
-  "templates/gap-map.md",
-  "templates/re-report.md",
-  "templates/ai-analysis-prompt.md"
- ],
- "version": "0.16.0"
+  "scripts": [
+    {
+      "inputs": [
+        "aab"
+      ],
+      "name": "aab-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/aab-mine.py",
+      "purpose": "Android App Bundle inventory: package, version, modules, dex, ABIs."
+    },
+    {
+      "inputs": [
+        "zip",
+        "tar",
+        "deb",
+        "ar"
+      ],
+      "name": "archive-mine",
+      "outputs": [
+        "markdown inventory sheet"
+      ],
+      "path": "scripts/archive-mine.py",
+      "purpose": "Container inventory: zip, tar, deb, ar members and sizes."
+    },
+    {
+      "inputs": [
+        "beam"
+      ],
+      "name": "beam-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/beam-mine.py",
+      "purpose": "Erlang BEAM inventory: chunks, atoms, exports, imports."
+    },
+    {
+      "inputs": [
+        "bflt"
+      ],
+      "name": "bflt-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/bflt-mine.py",
+      "purpose": "bFLT executable header: revision, entry, segments, relocations."
+    },
+    {
+      "name": "bun-mine",
+      "path": "scripts/bun-mine.py",
+      "purpose": "Bun --compile standalone inventory: .bun section, module table, entry.",
+      "inputs": [
+        "bun binary"
+      ],
+      "outputs": [
+        "markdown evidence sheet"
+      ]
+    },
+    {
+      "inputs": [
+        "rea --help",
+        "docs/rea-coverage.md"
+      ],
+      "name": "check-parity",
+      "outputs": [
+        "covered/missing counts, exit 0 when complete"
+      ],
+      "path": "scripts/check-parity.py",
+      "purpose": "Self-audit: proves docs/rea-coverage.md mentions every live REA command."
+    },
+    {
+      "inputs": [
+        "dll",
+        "exe"
+      ],
+      "name": "cil-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/cil-mine.py",
+      "purpose": ".NET CIL opcode inventory: method bodies decoded, histogram."
+    },
+    {
+      "inputs": [
+        "dll",
+        "exe"
+      ],
+      "name": "csharp-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/csharp-mine.py",
+      "purpose": "Real C# decompilation with ILSpy: types, methods, lines."
+    },
+    {
+      "inputs": [
+        "so",
+        "app file"
+      ],
+      "name": "dart-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/dart-mine.py",
+      "purpose": "Flutter/Dart triage: markers, Dart VM version."
+    },
+    {
+      "name": "deb-mine",
+      "path": "scripts/deb-mine.py",
+      "purpose": "Debian .deb package inventory: ar members, epoch-split version, relationships, md5sums cross-check, data entries.",
+      "inputs": [
+        "deb"
+      ],
+      "outputs": [
+        "markdown evidence sheet"
+      ]
+    },
+    {
+      "inputs": [
+        "apk",
+        "aab",
+        "xapk",
+        "apkm"
+      ],
+      "name": "decompile",
+      "outputs": [
+        "decompiled sources"
+      ],
+      "path": "scripts/decompile.py",
+      "purpose": "Batch JADX decompiler for Android APKs/bundles. Resumable, smallest-first."
+    },
+    {
+      "name": "deno-mine",
+      "path": "scripts/deno-mine.py",
+      "purpose": "Deno compile standalone inventory: SUI note, entrypoint, VFS files.",
+      "inputs": [
+        "deno binary"
+      ],
+      "outputs": [
+        "markdown evidence sheet"
+      ]
+    },
+    {
+      "inputs": [
+        "old.apk",
+        "new.apk"
+      ],
+      "name": "diff-apk",
+      "outputs": [
+        "markdown diff report"
+      ],
+      "path": "scripts/diff-apk.py",
+      "purpose": "Diff two APK versions: added/removed/changed files, size deltas, signer comparison."
+    },
+    {
+      "inputs": [
+        "old file",
+        "new file"
+      ],
+      "name": "diff-bin",
+      "outputs": [
+        "markdown diff report"
+      ],
+      "path": "scripts/diff-bin.py",
+      "purpose": "Diff two versions of any binary: size, entropy, string-pool delta (counts only)."
+    },
+    {
+      "inputs": [
+        "elf"
+      ],
+      "name": "disasm-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/disasm-mine.py",
+      "purpose": "Instruction analysis with Capstone: histogram, calls, branches, syscalls."
+    },
+    {
+      "inputs": [
+        "dll",
+        "exe"
+      ],
+      "name": "dotnet-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/dotnet-mine.py",
+      "purpose": ".NET assembly miner: metadata streams and table row counts."
+    },
+    {
+      "inputs": [
+        "asar"
+      ],
+      "name": "electron-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/electron-mine.py",
+      "purpose": "Electron asar inventory: files, sizes, extension counts."
+    },
+    {
+      "inputs": [
+        "elf"
+      ],
+      "name": "elf-notes-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/elf-notes-mine.py",
+      "purpose": "ELF notes, debug-link, unwind: build ID, ABI tags, .eh_frame."
+    },
+    {
+      "name": "esp-nvs-mine",
+      "path": "scripts/esp-nvs-mine.py",
+      "purpose": "ESP-IDF NVS partition decoder: pages, namespaces, live entries (read-only).",
+      "inputs": [
+        "bin"
+      ],
+      "outputs": [
+        "markdown evidence sheet"
+      ]
+    },
+    {
+      "inputs": [
+        "hex bytecode"
+      ],
+      "name": "evm-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/evm-mine.py",
+      "purpose": "EVM bytecode decompilation with Heimdall: functions, lines."
+    },
+    {
+      "inputs": [
+        "pid or command"
+      ],
+      "name": "frida-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/frida-mine.py",
+      "purpose": "Runtime inventory with Frida 17: loaded modules, exports (enumerate only)."
+    },
+    {
+      "inputs": [
+        "firmware image"
+      ],
+      "name": "fw-carve",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/fw-carve.py",
+      "purpose": "Firmware carving with binwalk: signatures, carved files."
+    },
+    {
+      "inputs": [
+        "firmware image"
+      ],
+      "name": "fw-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/fw-mine.py",
+      "purpose": "Firmware triage: magic detection, entropy, strings."
+    },
+    {
+      "inputs": [
+        "binary"
+      ],
+      "name": "ghidra-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/ghidra-mine.py",
+      "purpose": "Deep native analysis with Ghidra headless: function inventory + decompile."
+    },
+    {
+      "inputs": [
+        "go binary"
+      ],
+      "name": "go-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/go-mine.py",
+      "purpose": "Go binary buildinfo: Go version, main module, dependencies, build settings."
+    },
+    {
+      "inputs": [
+        "gdc",
+        "gdsc"
+      ],
+      "name": "godot-decomp",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/godot-decomp.py",
+      "purpose": "GDScript decompilation with GDRE Tools: functions, lines."
+    },
+    {
+      "inputs": [
+        "pck"
+      ],
+      "name": "godot-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/godot-mine.py",
+      "purpose": "Godot PCK miner: pack version, resource inventory by extension."
+    },
+    {
+      "inputs": [
+        "pck"
+      ],
+      "name": "godot-recover",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/godot-recover.py",
+      "purpose": "Full Godot project recovery with GDRE Tools: files, scripts."
+    },
+    {
+      "name": "gpu-mine",
+      "path": "scripts/gpu-mine.py",
+      "purpose": "GPU code objects: PTX kernels, CUDA fatbin entries, ELF .nv_fatbin sections.",
+      "inputs": [
+        "ptx",
+        "fatbin",
+        "elf"
+      ],
+      "outputs": [
+        "markdown evidence sheet"
+      ]
+    },
+    {
+      "inputs": [
+        "hap"
+      ],
+      "name": "hap-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/hap-mine.py",
+      "purpose": "HarmonyOS .hap bundle inventory: package, version, abilities."
+    },
+    {
+      "inputs": [
+        "har"
+      ],
+      "name": "har-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/har-mine.py",
+      "purpose": "HTTP Archive inventory: hosts, methods, statuses, slowest request."
+    },
+    {
+      "name": "hopper-mine",
+      "path": "scripts/hopper-mine.py",
+      "purpose": "Hopper export inventory: procedures, instructions, symbols (BYO Hopper).",
+      "inputs": [
+        "hopper export"
+      ],
+      "outputs": [
+        "markdown evidence sheet"
+      ]
+    },
+    {
+      "inputs": [
+        "asm export"
+      ],
+      "name": "ida-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/ida-mine.py",
+      "purpose": "Function inventory from an IDA Pro .asm export (bring-your-own IDA)."
+    },
+    {
+      "inputs": [
+        "global-metadata.dat"
+      ],
+      "name": "il2cpp-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/il2cpp-mine.py",
+      "purpose": "IL2CPP metadata inventory: version, methods, types, assemblies."
+    },
+    {
+      "inputs": [
+        "nes"
+      ],
+      "name": "ines-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/ines-mine.py",
+      "purpose": "iNES / NES 2.0 ROM header: mapper, PRG/CHR sizes, regions."
+    },
+    {
+      "inputs": [
+        "ipa"
+      ],
+      "name": "ipa-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/ipa-mine.py",
+      "purpose": "iOS IPA miner: Info.plist, bundle inventory, Mach-O check, keyword counts. Fills REA's biggest gap."
+    },
+    {
+      "inputs": [
+        "ips"
+      ],
+      "name": "ips-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/ips-mine.py",
+      "purpose": "Apple IPS crash log: crash class, threads, images, registers."
+    },
+    {
+      "name": "jeb-mine",
+      "path": "scripts/jeb-mine.py",
+      "purpose": "JEB client probe: drives a caller-started JEB MCP server (BYO licence).",
+      "inputs": [
+        "jeb mcp url"
+      ],
+      "outputs": [
+        "markdown evidence sheet"
+      ]
+    },
+    {
+      "inputs": [
+        "js",
+        "mjs",
+        "cjs"
+      ],
+      "name": "js-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/js-mine.py",
+      "purpose": "JavaScript bundle miner: lines, minification signal, import/export/require counts."
+    },
+    {
+      "inputs": [
+        "kernel config"
+      ],
+      "name": "kernel-config-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/kernel-config-mine.py",
+      "purpose": "Kernel build config: CONFIG_ counts by value and prefix."
+    },
+    {
+      "name": "labview-mine",
+      "path": "scripts/labview-mine.py",
+      "purpose": "LabVIEW RSRC container: header, version, BDH/FPH heaps, sections; PE-scan fallback finds the container inside a host PE.",
+      "inputs": [
+        "vi",
+        "ctl",
+        "llb",
+        "exe"
+      ],
+      "outputs": [
+        "markdown evidence sheet"
+      ]
+    },
+    {
+      "inputs": [
+        "macho binary"
+      ],
+      "name": "macho-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/macho-mine.py",
+      "purpose": "macOS Mach-O miner: CPU, file type, load commands, linked dylibs, LC_FUNCTION_STARTS + LC_DATA_IN_CODE."
+    },
+    {
+      "inputs": [
+        "quick-mine output"
+      ],
+      "name": "make-demo-svg",
+      "outputs": [
+        "assets/demo.svg"
+      ],
+      "path": "scripts/make-demo-svg.py",
+      "purpose": "Regenerate the README demo terminal from a real quick-mine run."
+    },
+    {
+      "inputs": [
+        "xml"
+      ],
+      "name": "maven-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/maven-mine.py",
+      "purpose": "Maven metadata/POM inventory: coordinates, versions, dependencies."
+    },
+    {
+      "inputs": [
+        "stdio JSON-RPC"
+      ],
+      "name": "mcp-server",
+      "outputs": [
+        "JSON-RPC responses"
+      ],
+      "path": "scripts/mcp-server.py",
+      "purpose": "All 29 miners as MCP tools over stdio JSON-RPC."
+    },
+    {
+      "inputs": [
+        "wav",
+        "ogg",
+        "bk2",
+        "vulkan pipeline cache"
+      ],
+      "name": "media-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/media-mine.py",
+      "purpose": "Media asset headers: RIFF/WAV chunks, Ogg pages, Bink 2 video, Vulkan pipeline cache."
+    },
+    {
+      "inputs": [
+        "safetensors",
+        "gguf"
+      ],
+      "name": "model-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/model-mine.py",
+      "purpose": "AI model artifact inventory: tensors, dtypes, parameters."
+    },
+    {
+      "inputs": [
+        ".ko file"
+      ],
+      "name": "modinfo-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/modinfo-mine.py",
+      "purpose": "Kernel module inventory: .modinfo key/values, __versions, signature trailer."
+    },
+    {
+      "inputs": [
+        "elf"
+      ],
+      "name": "native-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/native-mine.py",
+      "purpose": "Deep ELF inventory: header, sections, symbols, libraries, hardening flags."
+    },
+    {
+      "name": "ntfs-mine",
+      "path": "scripts/ntfs-mine.py",
+      "purpose": "NTFS volume inventory: $MFT records, filenames, sizes (never contents).",
+      "inputs": [
+        "ntfs image"
+      ],
+      "outputs": [
+        "markdown evidence sheet"
+      ]
+    },
+    {
+      "name": "oci-mine",
+      "path": "scripts/oci-mine.py",
+      "purpose": "OCI image-layout directory reader: indexes, images, configs, layers with digest checks (no decompression, no registry).",
+      "inputs": [
+        "oci-layout directory"
+      ],
+      "outputs": [
+        "markdown evidence sheet"
+      ]
+    },
+    {
+      "inputs": [
+        "pcap"
+      ],
+      "name": "pcap-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/pcap-mine.py",
+      "purpose": "Packet capture inventory: protocols, endpoints, DNS, TLS SNI, QUIC long headers."
+    },
+    {
+      "inputs": [
+        "exe",
+        "dll",
+        "sys"
+      ],
+      "name": "pe-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/pe-mine.py",
+      "purpose": "Windows PE miner: machine, sections, import DLL names."
+    },
+    {
+      "inputs": [
+        "exe",
+        "dll"
+      ],
+      "name": "pe-overlay-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/pe-overlay-mine.py",
+      "purpose": "PE overlay: bytes after the last section, size + fingerprint."
+    },
+    {
+      "inputs": [
+        "trace zip"
+      ],
+      "name": "playwright-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/playwright-mine.py",
+      "purpose": "Playwright trace inventory: events, actions, network requests."
+    },
+    {
+      "inputs": [
+        "json"
+      ],
+      "name": "provenance-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/provenance-mine.py",
+      "purpose": "SLSA build provenance: builder, materials, subjects, level."
+    },
+    {
+      "inputs": [
+        "pyc"
+      ],
+      "name": "pyc-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/pyc-mine.py",
+      "purpose": "Python bytecode miner: code-object tree, definitions, imports."
+    },
+    {
+      "inputs": [
+        "any file"
+      ],
+      "name": "quick-mine",
+      "outputs": [
+        "reports/<name>-<date>.md"
+      ],
+      "path": "scripts/quick-mine.py",
+      "purpose": "One-command triage: detect a file, run the right miners, write a dated report."
+    },
+    {
+      "name": "rizin-mine",
+      "path": "scripts/rizin-mine.py",
+      "purpose": "Rizin function inventory: functions, sizes, cross-check vs Ghidra count.",
+      "inputs": [
+        "elf"
+      ],
+      "outputs": [
+        "markdown evidence sheet"
+      ]
+    },
+    {
+      "name": "rl-env-mine",
+      "path": "scripts/rl-env-mine.py",
+      "purpose": "RL environment manifest validator: tools, records, template rules.",
+      "inputs": [
+        "json"
+      ],
+      "outputs": [
+        "markdown evidence sheet"
+      ]
+    },
+    {
+      "inputs": [
+        "rust binary (ELF)"
+      ],
+      "name": "rust-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/rust-mine.py",
+      "purpose": "Rust binary inventory: rustc version from .comment, .rustc crate hash."
+    },
+    {
+      "inputs": [
+        ".cubin/.fatbin/ELF with .nv_fatbin"
+      ],
+      "name": "sass-mine",
+      "outputs": [
+        "reports/<name>-<date>.md"
+      ],
+      "path": "scripts/sass-mine.py",
+      "purpose": "SASS inventory + disassembly for CUDA cubins/fatbins (nvdisasm/cuobjdump BYO decode; REA has no SASS)."
+    },
+    {
+      "inputs": [
+        "json"
+      ],
+      "name": "sbom-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/sbom-mine.py",
+      "purpose": "CycloneDX SBOM inventory: components by type and ecosystem, licenses."
+    },
+    {
+      "name": "sea-mine",
+      "path": "scripts/sea-mine.py",
+      "purpose": "Node SEA standalone inventory: embedded blob, assets, fuse flags.",
+      "inputs": [
+        "sea binary"
+      ],
+      "outputs": [
+        "markdown evidence sheet"
+      ]
+    },
+    {
+      "name": "signal-mine",
+      "path": "scripts/signal-mine.py",
+      "purpose": "Signal recording decode: sigrok UART decode of a VCD file.",
+      "inputs": [
+        "vcd"
+      ],
+      "outputs": [
+        "markdown evidence sheet"
+      ]
+    },
+    {
+      "inputs": [
+        "db",
+        "sqlite"
+      ],
+      "name": "sqlite-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/sqlite-mine.py",
+      "purpose": "SQLite database inventory: tables, columns, row counts (never contents)."
+    },
+    {
+      "inputs": [
+        "any binary"
+      ],
+      "name": "static-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/static-mine.py",
+      "purpose": "Generic static miner for any binary: type, size, hash, string stats, keyword hit counts."
+    },
+    {
+      "inputs": [
+        "uf2"
+      ],
+      "name": "uf2-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/uf2-mine.py",
+      "purpose": "UF2 container inventory: blocks, families, regions, numbering."
+    },
+    {
+      "inputs": [
+        "firmware image"
+      ],
+      "name": "uimage-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/uimage-mine.py",
+      "purpose": "uImage (U-Boot) header facts: OS, arch, type, compression, addresses."
+    },
+    {
+      "inputs": [
+        "unity3d",
+        "ab",
+        "bundle"
+      ],
+      "name": "unity-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/unity-mine.py",
+      "purpose": "Unity AssetBundle inventory with UnityPy: objects by type; native UnityFS container read with block decompression + member reads."
+    },
+    {
+      "inputs": [
+        "apk"
+      ],
+      "name": "verify-apk-integrity",
+      "outputs": [
+        "markdown integrity report"
+      ],
+      "path": "scripts/verify-apk-integrity.py",
+      "purpose": "APK tamper detection: signature schemes, signer cert SHA-256, expected-cert comparison."
+    },
+    {
+      "name": "vsix-mine",
+      "path": "scripts/vsix-mine.py",
+      "purpose": "VS Code .vsix package reader: identity from both manifests, activation events, contributes, contents.",
+      "inputs": [
+        "vsix"
+      ],
+      "outputs": [
+        "markdown evidence sheet"
+      ]
+    },
+    {
+      "inputs": [
+        "wasm"
+      ],
+      "name": "wasm-decomp",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/wasm-decomp.py",
+      "purpose": "WebAssembly decompilation with wabt: functions, lines."
+    },
+    {
+      "inputs": [
+        "wasm"
+      ],
+      "name": "wasm-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/wasm-mine.py",
+      "purpose": "WebAssembly miner: sections, imports, exports, function counts."
+    },
+    {
+      "name": "wxapkg-mine",
+      "path": "scripts/wxapkg-mine.py",
+      "purpose": "WeChat mini-program package inventory: members, offsets, sizes, encryption.",
+      "inputs": [
+        "wxapkg"
+      ],
+      "outputs": [
+        "markdown evidence sheet"
+      ]
+    },
+    {
+      "inputs": [
+        "any file",
+        "yara rules"
+      ],
+      "name": "yara-mine",
+      "outputs": [
+        "markdown evidence sheet"
+      ],
+      "path": "scripts/yara-mine.py",
+      "purpose": "YARA rule matches: rule names, tags, offsets (rules are caller-supplied)."
+    }
+  ],
+  "templates": [
+    "templates/mining-wave.md",
+    "templates/gap-map.md",
+    "templates/re-report.md",
+    "templates/ai-analysis-prompt.md"
+  ],
+  "version": "0.22.0"
 }

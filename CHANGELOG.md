@@ -1,5 +1,121 @@
 # Changelog
 
+## 0.22.0 — 2026-11-30
+
+- PyPI packaging prep (Phase 6 of the REA-level program):
+  `pyproject.toml` (setuptools, stdlib only, Python 3.10+),
+  `src/reanything/` package (`cli.py` dispatcher,
+  `mcp.py` entry point, `__main__.py`), `MANIFEST.in`, and
+  `tools/make-pypi-layout.sh`, which copies `scripts/` into
+  the package and writes `_version.py` from `method.json`
+  (idempotent; generated files are git-ignored). Verified
+  end-to-end on this VM: layout script → `pip install .`
+  → `reanything --version` (0.22.0), `--list` (76 miners),
+  `reanything sass-mine` on the committed cubin (24
+  instructions decoded), `reanything quick-mine` (report
+  written), `reanything-mcp` (74 tools), and a wheel build
+  (`reanything-0.22.0-py3-none-any.whl`, 90 files). The
+  install test is `test_pypi_layout` in the suite (29 tests
+  now); the manifest test also asserts `pyproject.toml`'s
+  version matches `method.json`. `docs/pypi.md` documents
+  the flow and the publish step. NOT published: uploading
+  needs the owner's PyPI account + token, which do not
+  exist yet — no account or token was created or stored.
+
+## 0.21.0 — 2026-11-30
+
+- SASS disassembly (Phase 5 of the REA-level program) — the
+  11th area ahead of REA, and the first one neither side had:
+  `scripts/sass-mine.py` inventories the `.text.*` SASS
+  sections of a CUDA cubin or fatbin in pure Python and
+  disassembles them with `nvdisasm` (or `cuobjdump -sass`)
+  when one is present — per-function instruction counts and
+  a mnemonic histogram. Verified end-to-end on a real sm_80
+  cubin built with ptxas from a 5-line PTX kernel of our own:
+  1 cubin, 1 SASS section (384 bytes), 1 kernel, 24
+  instructions (10 NOP, 4 IMAD, 3 MOV, 2 LDG). The fixture
+  is committed as `tests/tiny-sm80.cubin` and rebuilds
+  byte-identically via `examples/make-test-cubin.py`; the
+  fatbin branch is verified on a real fatbin built with
+  `fatbinary --image3 kind=elf,sm=80` and on a pure-Python
+  fatbin wrapper in the tests. Without a decoder the miner
+  still reports the inventory and the exact install command
+  (`pip install nvidia-cuda-nvdisasm` or the CUDA Toolkit).
+  `nvdisasm` 13.5 + `ptxas` 13.5 live durably in
+  `~/workspace/app-venture/tools/cuda/` (free pip wheels).
+  Wired in: `quick-mine.py` routes cubins (via the ELF
+  branch) and fatbins, MCP grows to 74 tools, 76 scripts.
+  Tests grow to 28 (SASS inventory + fatbin + no-decoder +
+  quick-mine route). The coverage-map SASS row moves from
+  **neither** to **ahead of REA**.
+
+## 0.20.0 — 2026-11-30
+
+- Per-miner tests (Phase 4 of the REA-level program):
+  `tests/run-tests.py` — 24 tests, stdlib only, no pytest,
+  no network. Fixtures come from the repo's own
+  `examples/make-test-*.py` builders plus small stdlib
+  fixtures; each miner runs as a subprocess and asserts on
+  stable report fields. Covered: the 8 new REA 7.0.0 miners,
+  media (Bink 2 + Vulkan), Unity, Mach-O function starts,
+  pyc, SQLite, SBOM, archive, WASM, IPA, diff-bin, JS,
+  static-mine keywords, quick-mine routing (.deb + .vsix),
+  the parity self-check, the MCP tool list (73), and the
+  manifest. Result on this VM: 24 passed, 0 failed
+  (UnityPy runs via the persistent venv; on CI it is pip
+  -installed first). Two honest skips: parity needs `rea`,
+  Unity needs UnityPy — the runner prints the reason and
+  counts skips separately. CI gains a "Per-miner tests" step
+  in `verify.yml`. `docs/testing.md` documents the suite and
+  how to add a test.
+
+## 0.19.0 — 2026-11-30
+
+- Release automation (Phase 3 of the REA-level program):
+  `.github/workflows/release.yml` runs on `v*` tags — sanity
+  checks (compile, manifest version == tag, releases doc
+  present), a `git archive` tarball (tracked files only),
+  a smoke test of the extracted tarball (quick-mine on
+  `/bin/ls`), then a GitHub Release with the tarball attached
+  via `softprops/action-gh-release@v2`. `docs/releases.md`
+  documents the cut-a-release flow, including the web-UI tag
+  creation (no push access needed) and the version discipline
+  (never re-use a tag). PyPI is explicitly not wired yet —
+  it needs the owner's account (Phase 6).
+
+## 0.18.0 — 2026-11-30
+
+- Agent skill bundle (Phase 2 of the REA-level program): one
+  canonical skill `.agents/skills/reanything/SKILL.md` (triage,
+  waves, evidence tags, templates, boundaries — our own words),
+  with generated references (miner table from `method.json`,
+  75 rows; evidence-tags table) and plugin manifests for
+  Claude Code (`.claude-plugin/`, marketplace + MCP server
+  via `python3 scripts/mcp-server.py`), Codex
+  (`.codex-plugin/`, manifest + `mcp.json`), and Cursor
+  (`.cursor-plugin/`). All three manifests point their `skills`
+  field at the single `.agents/skills` copy — no duplicated
+  skill files to drift. `docs/agent-skills.md` documents the
+  install for each host plus the manual copy path and the
+  honest limit that the marketplace entries are untested on a
+  live client install. All 5 manifest JSONs validated.
+
+## 0.17.0 — 2026-11-30
+
+- Website (Phase 1 of the REA-level program): GitHub Pages site,
+  free, from the repo itself — `docs/index.md` is the landing
+  page (own words: quick start, capability table, parity
+  statement, full doc index) and `docs/_config.yml` is the
+  Jekyll config (Cayman theme). Enable in repo Settings →
+  Pages → main branch → `/docs` folder; the site then lives at
+  https://reverseanything.github.io/REAnything/. All internal
+  links in `docs/` checked: 0 broken except the forward link
+  to `docs/agent-skills.md`, which Phase 2 creates. README
+  carries the site URL; `docs/seo.md` records the enable steps
+  and the About description now says 219-command parity (the
+  live About field still shows the 206 text set at publish —
+  one edit in repo settings to update).
+
 ## 0.16.0 — 2026-11-30
 
 - REA moved to 7.0.0 since the 6.10.1 stamp: 219 commands (was 206),
