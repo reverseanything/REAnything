@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "reanything": {
+      "args": [
+        "./scripts/mcp-server.py"
+      ],
+      "command": "python3",
+      "cwd": ".",
+      "startup_timeout_sec": 30
+    }
+  }
+}
