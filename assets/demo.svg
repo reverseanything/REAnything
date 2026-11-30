@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="276" viewBox="0 0 720 276" role="img" aria-label="Terminal demo of REAnything quick-mine">
+<rect width="720" height="276" rx="10" fill="#0d1117"/>
+<rect width="720" height="32" rx="10" fill="#161b22"/>
+<circle cx="16" cy="16" r="6" fill="#ff5f57"/>
+<circle cx="36" cy="16" r="6" fill="#febc2e"/>
+<circle cx="56" cy="16" r="6" fill="#28c840"/>
+<text x="360" y="21" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="middle">REAnything — quick-mine</text>
+<text x="16" y="62" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">$ python3 scripts/quick-mine.py /bin/ls</text>
+<text x="16" y="84" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">quick-mine: static-mine, native-mine, elf-notes-mine -&gt; /tmp/demo-svg/ls-20261130-0809.md</text>
+<text x="16" y="106" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14"># quick-mine — ls</text>
+<text x="16" y="128" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">Detected: extension `none`, magic `elf`, size 142312 bytes.</text>
+<text x="16" y="150" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">File type: ELF 64-bit LSB pie executable, x86-64, stripped</text>
+<text x="16" y="172" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">SHA-256: 2726eb35…c4cd26cf</text>
+<text x="16" y="194" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">Strings (len &gt;= 4): 1114</text>
+<text x="16" y="216" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14"></text>
+<text x="16" y="238" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">$ python3 scripts/check-parity.py</text>
+<text x="16" y="260" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">REA commands: 206; covered: 206; missing: 0</text>
+</svg>
