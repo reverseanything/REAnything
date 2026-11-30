@@ -1,0 +1,30 @@
+# Decompiled output (large, contains third-party code) — never commit
+decompiled/
+# Reference binaries and packages — never commit
+*.apk
+*.apkm
+*.xapk
+*.apks
+*.aab
+*.ipa
+*.dmg
+*.pkg
+*.msi
+*.exe
+*.dll
+*.so
+*.dylib
+*.wasm
+*.pcap
+*.har
+*.saz
+# Signing material — never commit
+*.keystore
+*.jks
+# Logs and caches
+*.log
+__pycache__/
+.DS_Store
+output/
+# Large proof fixtures (standalone binaries) — never commit
+fixtures/
