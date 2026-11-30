@@ -28,3 +28,10 @@ __pycache__/
 output/
 # Large proof fixtures (standalone binaries) — never commit
 fixtures/
+# Generated PyPI layout (tools/make-pypi-layout.sh rebuilds it)
+src/reanything/miners/
+src/reanything/_version.py
+# Build outputs
+build/
+dist/
+*.egg-info/

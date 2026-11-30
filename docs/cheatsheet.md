@@ -67,6 +67,7 @@ python3 scripts/kernel-config-mine.py config-7.0.0-44-generic  # kernel config
 python3 scripts/modinfo-mine.py module.ko                      # kernel module .modinfo
 python3 scripts/labview-mine.py app.vi                        # LabVIEW RSRC
 python3 scripts/gpu-mine.py kernel.ptx                        # PTX / fatbin / ELF GPU
+python3 scripts/sass-mine.py kernel.cubin                     # SASS inventory + decode (nvdisasm BYO)
 python3 scripts/wxapkg-mine.py app.wxapkg                     # WeChat package
 python3 scripts/signal-mine.py capture.vcd                    # sigrok UART decode
 python3 scripts/rizin-mine.py /bin/ls                         # Rizin functions

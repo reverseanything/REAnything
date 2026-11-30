@@ -1,0 +1,50 @@
+# REAnything — PyPI packaging (prep only, not published yet)
+#
+# Build flow (see docs/pypi.md):
+#   bash tools/make-pypi-layout.sh   # copies scripts/ -> src/reanything/miners/
+#   pip install .                    # installs `reanything` + `reanything-mcp`
+#
+# The version here MUST match method.json — tests/run-tests.py
+# asserts they agree, so a drift fails CI instead of shipping.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reanything"
+version = "0.22.1"
+description = "Reverse engineer anything: a mine-then-build method + tools for Android APK, iOS IPA, Windows PE, macOS Mach-O, JavaScript, .NET, firmware. Pairs with REA — 219-command parity, one-command triage, AI-agent ready."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Shahid Ali" },
+]
+keywords = [
+  "reverse-engineering", "reverse-engineer-anything", "rea", "mcp",
+  "apk", "ipa", "jadx", "frida", "ghidra", "hopper", "ida", "il2cpp",
+  "flutter", "dart", "android", "ios", "binary-analysis", "firmware",
+  "electron", "dotnet", "decompile", "sass", "nvdisasm",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+  "Topic :: Software Development :: Debuggers",
+]
+urls = { Homepage = "https://reverseanything.github.io/REAnything/", Repository = "https://github.com/reverseanything/REAnything" }
+dependencies = []
+
+[project.scripts]
+reanything = "reanything.cli:main"
+reanything-mcp = "reanything.mcp:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = ["reanything", "reanything.miners", "reanything.miners.ghidra"]

@@ -42,7 +42,7 @@ It is not a bypass toolkit.
 ## File map
 
 - `scripts/` — the tools (each has `--help`). `scripts/mcp-server.py`
-  exposes all 73 miners as MCP tools over stdio.
+  exposes all 74 miners as MCP tools over stdio.
 - `docs/method.md` — the method. `docs/platforms.md` — what applies
   where. `docs/rea-gaps.md` — what REA cannot do. `docs/rea-coverage.md`
   — the 219-command parity map. `docs/live-intercept.md` — own-traffic
@@ -50,6 +50,7 @@ It is not a bypass toolkit.
   — the deep tier: Ghidra, Capstone, Frida. `docs/byo-engines.md`
   — your options: Hopper/IDA bring-your-own, Dart (no tool exists).
   `docs/rl-environments.md` — the RL capture → bundle → serve workflow.
+  `docs/testing.md` — the per-miner test suite (`tests/run-tests.py`).
   `docs/seo.md` — how
   the repo ranks. `docs/faq.md` — common questions. `docs/roadmap.md`
   — what is next. `CHANGELOG.md` — version history.

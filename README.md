@@ -12,6 +12,10 @@ it as your own original implementation. One command triages any file;
 every finding carries its evidence. No proprietary code, strings,
 icons, images, or branding ever leaves the reference app.
 
+**Website:** <https://reverseanything.github.io/REAnything/> (GitHub
+Pages — enable it in repo Settings → Pages → main branch → `/docs`
+folder; the files are already in the repo).
+
 ## The method in one paragraph
 
 **Mine, then build.** Before writing a line of implementation, mine the
@@ -151,8 +155,11 @@ runtime with Frida 17 — observe only, never modify.
 `scripts/quick-mine.py` detects any file and writes one dated
 Markdown report — static mine plus the right specialist miners
 (Go/Rust on ELF, C# on .NET, recovery on .pck). And
-`scripts/mcp-server.py` exposes all 73 miners as MCP tools, so
-any AI agent can call them the same way REA's MCP works.
+`scripts/mcp-server.py` exposes all 74 miners as MCP tools, so
+any AI agent can call them the same way REA's MCP works. The repo
+also ships an installable agent skill bundle for Claude Code,
+Codex, and Cursor (`.agents/skills/reanything/SKILL.md` plus the
+plugin manifests) — see `docs/agent-skills.md`.
 
 ### YARA rule matching
 
@@ -232,10 +239,16 @@ kernels with param counts), standalone CUDA fatbins (container +
 entry headers, compression declared), and ELF `.nv_fatbin`
 sections (verified on hand-built fixtures: PTX 8.3, sm_80 +
 sm_90, kernels `vec_add` and `scale`; fatbin with a PTX sm_90
-object and a CUBIN sm_80 object). CUBIN entries are inventoried
-by kind/target/size only; SASS disassembly stays out — and it
-stays out for REA too: REA's own doc says SASS disassembly
-remains outside coverage, so neither side has it.
+object and a CUBIN sm_80 object). And SASS disassembly — which
+REA's own doc puts outside its coverage — is now ours:
+`scripts/sass-mine.py` inventories the `.text.*` SASS sections
+of a cubin or fatbin in pure Python and disassembles them with
+`nvdisasm` (or `cuobjdump -sass`) when one is present,
+reporting per-function instruction counts and a mnemonic
+histogram. Verified on a real sm_80 cubin built with ptxas from
+a 5-line PTX kernel of our own: 1 kernel, 384 SASS bytes, 24
+instructions (10 NOP, 4 IMAD, 3 MOV, 2 LDG). Without a decoder
+it still reports the inventory and the exact install command.
 
 ### Signal recordings
 
@@ -353,6 +366,11 @@ Keep the one-pager beside you: `docs/cheatsheet.md`.
 git clone https://github.com/reverseanything/REAnything.git
 cd REAnything
 
+# Or install it with pip (see docs/pypi.md):
+bash tools/make-pypi-layout.sh
+pip install .
+reanything quick-mine <file>
+
 # 1. Pick your platform in docs/platforms.md, then mine it:
 #    Android:
 python3 scripts/decompile.py reference.apk --out decompiled
@@ -397,7 +415,7 @@ python3 scripts/decompile.py reference.apk --dry-run
 | `scripts/godot-mine.py` | Godot PCK miner: pack version, resource inventory by extension. |
 | `scripts/fw-mine.py` | Firmware triage: magic detection (uImage, SquashFS, bootimg, ...), entropy, strings. |
 | `scripts/dotnet-mine.py` | .NET assembly miner: metadata streams and table row counts. |
-| `scripts/mcp-server.py` | All 73 miners as MCP tools (stdio JSON-RPC) for any MCP client. |
+| `scripts/mcp-server.py` | All 74 miners as MCP tools (stdio JSON-RPC) for any MCP client. |
 | `scripts/native-mine.py` | Deep ELF inventory: header, sections, symbols, libraries, hardening flags. |
 | `scripts/disasm-mine.py` | Instruction analysis with Capstone: histogram, calls, branches, syscalls. |
 | `scripts/ghidra-mine.py` | Deep native analysis with Ghidra headless: function inventory + decompile. |
@@ -444,6 +462,7 @@ python3 scripts/decompile.py reference.apk --dry-run
 | `scripts/oci-mine.py` | OCI image-layout directory reader: indexes, images, configs, layers with digest checks (no decompression, no registry). |
 | `scripts/vsix-mine.py` | VS Code .vsix package reader: identity from both manifests, activation events, contributes, contents. |
 | `scripts/gpu-mine.py` | GPU code objects: PTX kernels, CUDA fatbin entries, ELF .nv_fatbin sections. |
+| `scripts/sass-mine.py` | SASS disassembly for CUDA cubins/fatbins: section inventory, kernels, per-function instruction counts + mnemonic histogram (nvdisasm/cuobjdump BYO decode; REA has no SASS). |
 | `scripts/wxapkg-mine.py` | WeChat mini-program package inventory: members, offsets, sizes, encryption. |
 | `scripts/signal-mine.py` | Signal recording decode: sigrok UART decode of a VCD file. |
 | `scripts/rizin-mine.py` | Rizin function inventory: functions, sizes, cross-check vs Ghidra count. |
@@ -552,7 +571,7 @@ a separate project (MIT) — install it from its own repo, not from here.
 | OCI image layouts | layout + index + config + layers | `scripts/oci-mine.py` (pure Python; no decompression, no registry; digest checks verified on a hand-built layout) — covered |
 | VS Code packages | both manifests + contents | `scripts/vsix-mine.py` (pure Python; identity disagreements listed; verified on a hand-built fixture) — covered |
 | GPU code objects | CUDA/HIP targets, kernels | `scripts/gpu-mine.py` (PTX + fatbin + ELF sections, no CUDA toolkit) — covered |
-| SASS disassembly | none — REA's own doc excludes it | neither has it (REA: "SASS disassembly... remain outside coverage") |
+| SASS disassembly | none — REA's own doc excludes it | `scripts/sass-mine.py` (SASS section inventory in pure Python + decode via nvdisasm/cuobjdump; verified on a real sm_80 cubin: 1 kernel, 24 instructions) — **ahead of REA** |
 | Mach-O function starts | ULEB128 starts + data-in-code | `scripts/macho-mine.py` (4 starts + 2 data entries on a hand-built ARM64 fixture; paging/coverage counters not implemented) — covered |
 | WeChat mini-program | package inventory | `scripts/wxapkg-mine.py` (V1 header, both index conventions, encrypted detection) — covered |
 | NTFS volumes | $MFT inventory | `scripts/ntfs-mine.py` (real mkntfs image: 67 records, 3 files exact) — covered |
@@ -560,7 +579,7 @@ a separate project (MIT) — install it from its own repo, not from here.
 | Signal recordings | decoder annotations | `scripts/signal-mine.py` (sigrok-cli 0.7.2, UART decode verified) — covered |
 | RL environments | recorded session → env | `docs/rl-environments.md` (workflow) + `scripts/rl-env-mine.py` (manifest validator) — covered |
 | JEB client | engine-backed pseudocode | `scripts/jeb-mine.py` (drives caller-started JEB MCP, same as REA) — covered as BYO driver |
-| AI-agent ready | MCP server | `AGENTS.md` + `method.json` + `templates/ai-analysis-prompt.md` + MCP server (`scripts/mcp-server.py`, 73 tools) |
+| AI-agent ready | MCP server | `AGENTS.md` + `method.json` + `templates/ai-analysis-prompt.md` + MCP server (`scripts/mcp-server.py`, 74 tools) |
 | DRM / mods / backends | refuses (DISCLAIMER.md) | refuses too — safe edge in `docs/safe-edge.md` |
 
 Same target through both tools, side by side:
@@ -584,7 +603,7 @@ beyond Python):
 }
 ```
 
-73 tools, grouped by area — `quick_mine`, `static_mine`,
+74 tools, grouped by area — `quick_mine`, `static_mine`,
 `decompile`, `ipa_mine`, `pe_mine`, `macho_mine`, `js_mine`,
 `pyc_mine`, `wasm_mine`, `archive_mine`, `godot_mine`,
 `godot_decomp`, `godot_recover`, `fw_mine`, `fw_carve`,

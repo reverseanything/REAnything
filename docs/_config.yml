@@ -1,0 +1,8 @@
+# GitHub Pages (Jekyll) config for the REAnything website.
+# Pages source: main branch, /docs folder. Enable it in repo
+# Settings -> Pages -> "Deploy from a branch" -> main -> /docs.
+# The site then lives at https://reverseanything.github.io/REAnything/
+title: REAnything
+description: "Reverse engineer anything: a mine-then-build method + tools for Android APK, iOS IPA, Windows PE, macOS Mach-O, JavaScript, .NET, firmware. Pairs with REA — 219-command parity, one-command triage, AI-agent ready. Free, MIT."
+theme: jekyll-theme-cayman
+show_downloads: false

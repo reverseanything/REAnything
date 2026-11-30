@@ -608,6 +608,18 @@ def main():
             sections.append('```')
             sections.append('')
             ran.append('gpu-mine')
+        # A cubin IS an ELF (EM_CUDA): SASS inventory + disassembly.
+        # sass-mine exits non-zero when no CUBIN is found, so a plain
+        # ELF costs one fast failed run and no section.
+        rc5b, out5b = run([sys.executable, os.path.join(HERE, 'sass-mine.py'), target])
+        if rc5b == 0:
+            sections.append('## SASS mine')
+            sections.append('')
+            sections.append('```')
+            sections.append(out5b)
+            sections.append('```')
+            sections.append('')
+            ran.append('sass-mine')
         # Standalone runtimes embed their payload in ELF notes/sections:
         # Node SEA (.note.node.sea), Deno (.note.sui), Bun (.bun).
         # Each miner exits non-zero when its blob is absent, so a plain
@@ -772,6 +784,16 @@ def main():
         sections.append('```')
         sections.append('')
         ran.append('gpu-mine')
+        # A fatbin also carries SASS: inventory + disassembly.
+        rc2, out2 = run([sys.executable, os.path.join(HERE, 'sass-mine.py'), target])
+        if rc2 == 0:
+            sections.append('## SASS mine')
+            sections.append('')
+            sections.append('```')
+            sections.append(out2)
+            sections.append('```')
+            sections.append('')
+            ran.append('sass-mine')
     elif ext == '.wxapkg':
         rc, out = run([sys.executable, os.path.join(HERE, 'wxapkg-mine.py'), target])
         sections.append('## wxapkg mine')

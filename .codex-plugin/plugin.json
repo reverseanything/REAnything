@@ -1,0 +1,40 @@
+{
+  "author": {
+    "name": "Shahid Ali",
+    "url": "https://github.com/reverseanything"
+  },
+  "description": "Reverse engineer anything: a mine-then-build method + tools for Android APK, iOS IPA, Windows PE, macOS Mach-O, JavaScript, .NET, firmware.",
+  "homepage": "https://reverseanything.github.io/REAnything/",
+  "interface": {
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "category": "Developer Tools",
+    "composerIcon": "./assets/logo.webp",
+    "defaultPrompt": [
+      "Use REAnything to explain how this binary implements a feature.",
+      "Use REAnything to compare two versions of this application.",
+      "Use REAnything to triage this file and tell me what it is."
+    ],
+    "developerName": "Shahid Ali",
+    "displayName": "REAnything",
+    "logo": "./assets/logo.webp",
+    "longDescription": "Reverse engineer anything: a mine-then-build method + tools for Android APK, iOS IPA, Windows PE, macOS Mach-O, JavaScript, .NET, firmware. One-command triage, evidence-tagged findings, 219-command REA parity.",
+    "shortDescription": "Reverse engineer anything",
+    "websiteURL": "https://reverseanything.github.io/REAnything/"
+  },
+  "keywords": [
+    "reverse-engineering",
+    "binary-analysis",
+    "decompiler",
+    "mcp-server"
+  ],
+  "license": "MIT",
+  "mcpServers": "./.codex-plugin/mcp.json",
+  "name": "reanything",
+  "repository": "https://github.com/reverseanything/REAnything",
+  "skills": ".agents/skills",
+  "version": "0.18.0"
+}
