@@ -1,0 +1,59 @@
+# Verify REAnything on every push.
+# Runs every script on synthetic targets and proves the REA parity map
+# is complete. If a step fails, the commit is not shippable.
+
+name: verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node (for REA)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install REA
+        run: |
+          git clone --depth 1 https://github.com/morluto/rea.git /tmp/rea
+          cd /tmp/rea && ./install.sh --no-setup
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Scripts compile
+        run: python3 -m py_compile scripts/*.py
+
+      - name: Manifest is valid
+        run: python3 -c "import json; m=json.load(open('method.json')); assert all(__import__('os').path.exists(s['path']) for s in m['scripts'])"
+
+      - name: Static mine on /bin/ls
+        run: python3 scripts/static-mine.py /bin/ls --keywords version
+
+      - name: Synthetic IPA mine
+        run: |
+          mkdir -p /tmp/TestApp/Payload/Test.app
+          cp /bin/ls /tmp/TestApp/Payload/Test.app/Test
+          python3 -c "
+          import plistlib
+          info = {'CFBundleExecutable': 'Test', 'CFBundleIdentifier': 'com.example.testapp', 'CFBundleName': 'Test', 'CFBundleShortVersionString': '1.0', 'CFBundleVersion': '1', 'MinimumOSVersion': '16.0'}
+          with open('/tmp/TestApp/Payload/Test.app/Info.plist', 'wb') as f:
+              plistlib.dump(info, f)
+          "
+          cd /tmp/TestApp && zip -qr /tmp/Test.ipa Payload
+          python3 scripts/ipa-mine.py /tmp/Test.ipa --keywords version
+
+      - name: One-command triage
+        run: python3 scripts/quick-mine.py /bin/ls --out-dir /tmp/reports
+
+      - name: REA parity map complete
+        run: python3 scripts/check-parity.py
