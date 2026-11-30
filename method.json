@@ -1017,5 +1017,5 @@
     "templates/re-report.md",
     "templates/ai-analysis-prompt.md"
   ],
-  "version": "0.22.0"
+  "version": "0.22.1"
 }

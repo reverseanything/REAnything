@@ -13,7 +13,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "reanything"
-version = "0.22.0"
+version = "0.22.1"
 description = "Reverse engineer anything: a mine-then-build method + tools for Android APK, iOS IPA, Windows PE, macOS Mach-O, JavaScript, .NET, firmware. Pairs with REA — 219-command parity, one-command triage, AI-agent ready."
 readme = "README.md"
 requires-python = ">=3.10"

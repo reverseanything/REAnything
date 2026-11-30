@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.22.1 — 2026-11-30
+
+- Fix the two per-miner test failures that blocked the v0.17.0–v0.22.0
+  publish (CI run #33 on PR #2): `test_static_mine` no longer
+  asserts an exact keyword count on the system `/bin/ls` — the
+  GitHub runner's `ls` is a Rust coreutils multicall binary (64
+  "version" hits vs 8 on GNU ls), so the test now uses a
+  deterministic fixture with exactly 3 matching strings;
+  `test_pypi_layout` no longer passes `--no-build-isolation`,
+  which assumed setuptools was pre-installed — the runner's
+  Python 3.12 has none, so pip now builds in isolation and
+  fetches the backend itself. Both fixes are environment-
+  independent: the suite stays 29/29 on this VM and must be
+  29/29 on the runner too.
+
 ## 0.22.0 — 2026-11-30
 
 - PyPI packaging prep (Phase 6 of the REA-level program):
