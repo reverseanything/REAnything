@@ -55,5 +55,10 @@ jobs:
       - name: One-command triage
         run: python3 scripts/quick-mine.py /bin/ls --out-dir /tmp/reports
 
+      - name: Per-miner tests
+        run: |
+          pip install "UnityPy==1.25.4"
+          python3 tests/run-tests.py
+
       - name: REA parity map complete
         run: python3 scripts/check-parity.py

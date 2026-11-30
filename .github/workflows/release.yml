@@ -1,0 +1,69 @@
+# Cut a GitHub Release from a version tag.
+#
+# Flow (see docs/releases.md): bump the version, commit, then create
+# the tag in the GitHub web UI (Releases -> Draft a new release ->
+# "Choose a tag" -> create it). Pushing the tag runs this workflow:
+# it sanity-checks the tree, builds a release tarball with
+# `git archive` (tracked files only, no .git, no __pycache__), smoke
+# -tests the tarball, and publishes the Release with the tarball
+# attached. The verify workflow also runs on the same tag push and
+# gates parity separately.
+#
+# No PyPI here — publishing to PyPI needs the owner's account
+# (see docs/releases.md, "PyPI" section).
+
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sanity checks
+        run: |
+          python3 -m py_compile scripts/*.py
+          python3 -c "import json; m=json.load(open('method.json')); assert m['version'] == '${{ github.ref_name }}'.lstrip('v'); assert all(__import__('os').path.exists(s['path']) for s in m['scripts']); print('manifest OK:', m['version'], len(m['scripts']), 'scripts')"
+          test -f docs/releases.md
+
+      - name: Build release tarball
+        run: |
+          git archive --format=tar.gz --prefix="reanything-${{ github.ref_name }}/" -o "reanything-${{ github.ref_name }}.tar.gz" "${{ github.ref_name }}"
+          tar tzf "reanything-${{ github.ref_name }}.tar.gz" | head -5
+          ls -la "reanything-${{ github.ref_name }}.tar.gz"
+
+      - name: Smoke-test the tarball
+        run: |
+          mkdir -p /tmp/relcheck && tar xzf "reanything-${{ github.ref_name }}.tar.gz" -C /tmp/relcheck
+          cd "/tmp/relcheck/reanything-${{ github.ref_name }}"
+          python3 scripts/quick-mine.py /bin/ls --out-dir /tmp/rel-reports
+          ls /tmp/rel-reports
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: "reanything-${{ github.ref_name }}.tar.gz"
+          generate_release_notes: true
+          body: |
+            REAnything ${{ github.ref_name }} — reverse engineer anything.
+
+            The tarball contains the full method: 75 miners, the MCP server,
+            the agent skill bundle, docs, and templates. Unpack and run
+            `python3 scripts/quick-mine.py <file>`.
+
+            Full changelog: CHANGELOG.md in the tarball.
