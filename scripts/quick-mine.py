@@ -17,7 +17,11 @@ What it runs:
   - Mach-O        -> scripts/macho-mine.py (header + load commands + dylibs)
   - .js/.mjs      -> scripts/js-mine.py (bundle stats + minification signal)
   - .pyc          -> scripts/pyc-mine.py (code-object tree)
-  - .deb/.zip/.tar -> scripts/archive-mine.py (member inventory)
+  - .deb          -> scripts/deb-mine.py (ar + control + data inventory)
+  - .zip/.tar     -> scripts/archive-mine.py (member inventory)
+  - .vsix         -> scripts/vsix-mine.py (VS Code package inventory)
+  - OCI layout dir -> scripts/oci-mine.py (image-layout inventory)
+  - NVS partition -> scripts/esp-nvs-mine.py (ESP-IDF NVS decode)
   - .wasm         -> scripts/wasm-mine.py (sections + imports/exports)
   - .pck          -> scripts/godot-mine.py (version + resources)
   - firmware image -> scripts/fw-mine.py (magic detection + triage)
@@ -41,7 +45,8 @@ What it runs:
   - SLSA .json    -> scripts/provenance-mine.py (build attestation)
   - config-*      -> scripts/kernel-config-mine.py (CONFIG_ counts)
   - .zip (trace)  -> + scripts/playwright-mine.py (Playwright trace)
-  - .vi/.ctl/.llb -> scripts/labview-mine.py (LabVIEW RSRC container)
+  - .vi/.ctl/.llb -> scripts/labview-mine.py (LabVIEW RSRC container;
+                     also scans a host file, e.g. a LabVIEW-built PE)
   - .ptx/.fatbin  -> scripts/gpu-mine.py (PTX kernels + CUDA fatbin)
   - .wxapkg       -> scripts/wxapkg-mine.py (WeChat mini-program package)
   - .vcd          -> scripts/signal-mine.py (sigrok UART decode)
@@ -83,6 +88,29 @@ def run(cmd):
     return r.returncode, (r.stdout + r.stderr).strip()
 
 
+def _looks_like_nvs(path):
+    """ESP-IDF NVS partition: whole 4096-byte pages, first page in an
+    active/full/freeing state with format version v1/v2 and a valid
+    seeded-CRC32 header (see esp-nvs-mine.py). The header CRC makes a
+    false positive on a random binary effectively impossible."""
+    import binascii
+    import struct
+    size = os.path.getsize(path)
+    if size == 0 or size % 4096 != 0:
+        return False
+    with open(path, 'rb') as f:
+        page = f.read(4096)
+    state = struct.unpack_from('<I', page, 0)[0]
+    if state not in (0xFFFFFFFE, 0xFFFFFFFC, 0xFFFFFFF8, 0xFFFFFFF0):
+        return False
+    if page[8] not in (0xFF, 0xFE):
+        return False
+    if any(b != 0xFF for b in page[9:28]):
+        return False
+    declared = struct.unpack_from('<I', page, 28)[0]
+    return declared == (binascii.crc32(page[4:28], 0xFFFFFFFF) & 0xFFFFFFFF)
+
+
 def sniff(path):
     with open(path, 'rb') as f:
         magic = f.read(16)
@@ -121,6 +149,8 @@ def sniff(path):
         return 'media'  # Vulkan pipeline cache VersionOne header (size 32, version 1)
     if magic[:6] == b'RSRC\r\n':
         return 'labview'
+    if _looks_like_nvs(path):
+        return 'nvs'
     if magic[3:11] == b'NTFS    ':
         return 'ntfs'
     return 'generic'
@@ -128,13 +158,34 @@ def sniff(path):
 
 def main():
     p = argparse.ArgumentParser(description='One-command triage: detect a file, mine it, write a report.')
-    p.add_argument('target', help='file to mine')
+    p.add_argument('target', help='file to mine, or an OCI image-layout directory')
     p.add_argument('--keywords', help='comma-separated keywords for static-mine')
     p.add_argument('--out-dir', default='reports', help='report directory (default: reports/)')
     p.add_argument('--deep', action='store_true', help='also run the full decompiler for APKs/.NET/PCK (slow)')
     p.add_argument('--expect-cert', help='expected APK signer cert SHA-256 for the integrity check')
     args = p.parse_args()
 
+    if os.path.isdir(args.target):
+        # An OCI image-layout directory is the only directory target.
+        target = os.path.abspath(args.target)
+        if not os.path.isfile(os.path.join(target, 'oci-layout')):
+            p.error(f'not a file or an OCI image-layout directory: {args.target}')
+        stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M')
+        os.makedirs(args.out_dir, exist_ok=True)
+        report = os.path.join(os.path.abspath(args.out_dir),
+                              f"{os.path.basename(target)}-oci-{stamp}.md")
+        rc, out = run([sys.executable, os.path.join(HERE, 'oci-mine.py'), target])
+        text = (f'# quick-mine — {os.path.basename(target)}\n\n'
+                'Detected: OCI image-layout directory.\n\n'
+                '## OCI mine\n\n```\n'
+                f"{out if rc == 0 else f'(oci-mine failed, exit {rc})\n{out}'}\n```\n\n"
+                '## Next steps\n\n'
+                '- Read the counts above, then open the interesting spots yourself.\n'
+                '- File findings in `templates/re-report.md` with evidence tags.\n')
+        with open(report, 'w') as f:
+            f.write(text)
+        print(f'quick-mine: oci-mine -> {report}')
+        return 0
     if not os.path.isfile(args.target):
         p.error(f'not a file: {args.target}')
     target = os.path.abspath(args.target)
@@ -253,6 +304,17 @@ def main():
             sections.append('```')
             sections.append('')
             ran.append('pe-overlay-mine')
+        # A LabVIEW-built PE carries its RSRC container inside
+        # RT_RCDATA; include the inventory only when one is found.
+        rc6, out6 = run([sys.executable, os.path.join(HERE, 'labview-mine.py'), target])
+        if rc6 == 0:
+            sections.append('## LabVIEW mine (RSRC embedded in this PE)')
+            sections.append('')
+            sections.append('```')
+            sections.append(out6)
+            sections.append('```')
+            sections.append('')
+            ran.append('labview-mine')
     elif ext in ('.js', '.mjs', '.cjs'):
         cmd = [sys.executable, os.path.join(HERE, 'js-mine.py'), target]
         if args.keywords:
@@ -274,7 +336,25 @@ def main():
         sections.append('```')
         sections.append('')
         ran.append('pyc-mine')
-    elif ext in ('.deb', '.zip', '.tar', '.tgz', '.a') or target.endswith('.tar.gz'):
+    elif ext == '.deb':
+        rc, out = run([sys.executable, os.path.join(HERE, 'deb-mine.py'), target])
+        sections.append('## Debian mine')
+        sections.append('')
+        sections.append('```')
+        sections.append(out if rc == 0 else f'(deb-mine failed, exit {rc})\n{out}')
+        sections.append('```')
+        sections.append('')
+        ran.append('deb-mine')
+    elif ext == '.vsix':
+        rc, out = run([sys.executable, os.path.join(HERE, 'vsix-mine.py'), target])
+        sections.append('## VSIX mine')
+        sections.append('')
+        sections.append('```')
+        sections.append(out if rc == 0 else f'(vsix-mine failed, exit {rc})\n{out}')
+        sections.append('```')
+        sections.append('')
+        ran.append('vsix-mine')
+    elif ext in ('.zip', '.tar', '.tgz', '.a') or target.endswith('.tar.gz'):
         rc, out = run([sys.executable, os.path.join(HERE, 'archive-mine.py'), target])
         sections.append('## Archive mine')
         sections.append('')
@@ -674,6 +754,15 @@ def main():
         sections.append('```')
         sections.append('')
         ran.append('labview-mine')
+    elif kind == 'nvs':
+        rc, out = run([sys.executable, os.path.join(HERE, 'esp-nvs-mine.py'), target])
+        sections.append('## ESP-NVS mine')
+        sections.append('')
+        sections.append('```')
+        sections.append(out if rc == 0 else f'(esp-nvs-mine failed, exit {rc})\n{out}')
+        sections.append('```')
+        sections.append('')
+        ran.append('esp-nvs-mine')
     elif ext in ('.ptx', '.fatbin'):
         rc, out = run([sys.executable, os.path.join(HERE, 'gpu-mine.py'), target])
         sections.append('## GPU mine')

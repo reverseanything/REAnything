@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """labview-mine — LabVIEW RSRC container inventory.
 
-Reads a direct LabVIEW RSRC container (.vi, .ctl, .llb) with no LabVIEW
-installed and reports the RSRC header (format version, four-character
+Reads a LabVIEW RSRC container — a direct .vi/.ctl/.llb, or one
+embedded later in a host file (a LabVIEW-built PE carries its RSRC
+inside RT_RCDATA; the miner scans for the RSRC magic and parses the
+container at the found offset) — with no LabVIEW installed and
+reports the RSRC header (format version, four-character
 file type and creator, data and info ranges), the LabVIEW version from
 the container's `vers` block, whether block-diagram (BDH*) and
 front-panel (FPH*) heaps are present, and every block with its sections
@@ -36,14 +39,16 @@ big-endian:
     (byte 0 nibbles), the minor digit (byte 1 high nibble) — the
     classic Mac NumVersion layout; only "major.minor" is reported.
 
-Verified target: hand-built .vi fixture /tmp/labview-fixture.vi
-(format version 3, file type "LVIN", creator "LBVW", 3 blocks
-vers/BDH0/FPH0, version 21.0, one zlib-coded BDH0 section) — see the
-fixture builder in /tmp/build_labview_fixture.py.
+Verified targets: hand-built .vi fixture /tmp/labview-fixture.vi
+(``examples/make-test-labview.py`` — format version 3, file type
+"LVIN", creator "LBVW", 3 blocks vers/BDH0/FPH0, version 21.0, one
+zlib-coded BDH0 section) and the same container embedded at offset
+4096 in /tmp/labview-in-pe.exe (a host file carrying an MZ header;
+the miner finds the RSRC magic by scan and reports the offset).
 
 Usage:
     python3 scripts/labview-mine.py example.vi
-    python3 scripts/labview-mine.py example.vi --out sheet.md
+    python3 scripts/labview-mine.py example.exe --out sheet.md
 
 Prerequisites: Python 3.8+. Exit 0 = sheet written.
 """
@@ -253,9 +258,41 @@ def parse_rsrc(data):
     }
 
 
+MAX_SCAN_ATTEMPTS = 64
+
+
+def find_rsrc(data):
+    """Locate an RSRC container in a file.
+
+    Tries offset 0 first (direct .vi/.ctl/.llb), then scans for the
+    RSRC magic and tries each candidate offset — a LabVIEW-built PE
+    carries its RSRC inside RT_RCDATA, so the container starts later
+    in the file. Returns (inventory, container_offset). Raises
+    RsrcError if no candidate parses.
+    """
+    try:
+        return parse_rsrc(data), 0
+    except RsrcError as first_error:
+        errors = [f'offset 0: {first_error}']
+    attempts = 0
+    off = 0
+    while attempts < MAX_SCAN_ATTEMPTS:
+        off = data.find(MAGIC, off)
+        if off == -1:
+            break
+        if off != 0:
+            attempts += 1
+            try:
+                return parse_rsrc(data[off:]), off
+            except RsrcError as e:
+                errors.append(f'offset {off}: {e}')
+        off += 1
+    raise RsrcError('no RSRC container found (' + '; '.join(errors[:3]) + ')')
+
+
 def main():
     p = argparse.ArgumentParser(description='LabVIEW RSRC container inventory (counts, not verbatim strings).')
-    p.add_argument('vi', help='path to the .vi/.ctl/.llb RSRC file')
+    p.add_argument('vi', help='path to the .vi/.ctl/.llb RSRC file, or a host file embedding one (e.g. a LabVIEW-built PE)')
     p.add_argument('--out', help='write the Markdown sheet here (default: stdout)')
     args = p.parse_args()
 
@@ -264,7 +301,7 @@ def main():
     with open(args.vi, 'rb') as f:
         data = f.read()
     try:
-        r = parse_rsrc(data)
+        r, rsrc_offset = find_rsrc(data)
     except RsrcError as e:
         p.error(str(e))
 
@@ -276,6 +313,8 @@ def main():
     L.append('')
     L.append('| Field | Value |')
     L.append('|---|---|')
+    L.append(f"| RSRC offset | {rsrc_offset}" +
+             (' (direct container)' if rsrc_offset == 0 else ' (embedded in host file)') + ' |')
     L.append(f"| Format version | {r['format_version']} |")
     L.append(f"| File type | `{r['file_type']}` |")
     L.append(f"| Creator | `{r['creator']}` |")
@@ -316,8 +355,9 @@ def main():
         L.append('')
     L.append('## Limitations')
     L.append('')
-    L.append('- Direct RSRC containers only; a LabVIEW-built PE (RSRC inside')
-    L.append('  RT_RCDATA) is not read by this miner.')
+    L.append('- A LabVIEW-built PE is read by scanning for the RSRC magic;')
+    L.append('  the PE itself is not parsed, so a false magic inside the')
+    L.append('  host file could be tried first (at most 64 candidates).')
     L.append('- A missing BDH*/FPH* is `absent` only for the inspected')
     L.append('  container; member VIs inside an .llb are not opened.')
     text = '\n'.join(L) + '\n'
