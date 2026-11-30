@@ -1,5 +1,12 @@
 # Roadmap
 
+## 0.22.1 — done (2026-11-30)
+
+- Fix the two CI failures that blocked the v0.17.0–v0.22.0
+  publish (run #33): deterministic static-mine fixture instead
+  of `/bin/ls`, and `pip install` with build isolation instead
+  of `--no-build-isolation`. Suite stays 29/29.
+
 ## 0.22.0 — done (2026-11-30)
 
 - PyPI packaging prep (Phase 6): pyproject + package + layout

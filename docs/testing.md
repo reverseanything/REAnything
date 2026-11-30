@@ -1,7 +1,9 @@
 # Testing — per-miner tests
 
 `tests/run-tests.py` is the test suite: 29 tests, stdlib only,
-no pytest, no network. It builds fixtures with the repo's own
+no pytest. No network except `test_pypi_layout`, which lets
+pip fetch the setuptools build backend from PyPI (build
+isolation). It builds fixtures with the repo's own
 `examples/make-test-*.py` builders plus small stdlib fixtures
 (a compiled `.pyc`, a real SQLite db, a CycloneDX SBOM, a zip,
 a hand-built WASM module, a synthetic IPA), runs each miner as
