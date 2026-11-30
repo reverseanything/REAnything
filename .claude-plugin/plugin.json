@@ -1,0 +1,27 @@
+{
+  "author": {
+    "name": "Shahid Ali",
+    "url": "https://github.com/reverseanything"
+  },
+  "description": "Reverse engineer anything: a mine-then-build method + tools for Android APK, iOS IPA, Windows PE, macOS Mach-O, JavaScript, .NET, firmware.",
+  "homepage": "https://reverseanything.github.io/REAnything/",
+  "keywords": [
+    "reverse-engineering",
+    "binary-analysis",
+    "decompiler",
+    "mcp-server"
+  ],
+  "license": "MIT",
+  "mcpServers": {
+    "reanything": {
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/scripts/mcp-server.py"
+      ],
+      "command": "python3"
+    }
+  },
+  "name": "reanything",
+  "repository": "https://github.com/reverseanything/REAnything",
+  "skills": ".agents/skills",
+  "version": "0.18.0"
+}
