@@ -7,9 +7,15 @@ discipline, and the fill for REA's gaps. Every REA capability below has a
 row here: what it does, which REA command(s) run it, and where this repo
 covers it.
 
-Stamped **REA 6.10.1, checked 2026-11-29** from `rea --help` (220 entries),
-`rea capabilities`, `docs/reference/supported-targets.md`, and the REA
-`docs/` tree (189 files). Command counts exclude global flags.
+Stamped **REA 7.0.0, checked 2026-11-30** from `rea --help` (235 entries;
+`scripts/check-parity.py` counts 219 commands), `rea capabilities`,
+`docs/reference/supported-targets.md`, and the REA `docs/` tree.
+Command counts exclude global flags. Previous stamp: REA 6.10.1
+(220 entries, 206 commands), checked 2026-11-29 — the 7.0.0 audit
+found 13 new commands, 5 already covered by existing rows, 8 new
+rows added below (`config`, `define-native-data-types`,
+`inspect-deb-package`, `inspect-esp-nvs`, `inspect-labview-artifact`,
+`inspect-oci-image-layout`, `inspect-vsix-package`, `list-procedures`).
 
 ## How to read a row
 
@@ -42,7 +48,7 @@ Stamped **REA 6.10.1, checked 2026-11-29** from `rea --help` (220 entries),
 | Evidence & reconstruction | `evidence-export/import`, `inspect-evidence-bundle`, `build-reconstruction-obligation-ledger`, `evaluate-reconstruction-coverage`, `inspect-analysis-view`, `audit-release-exposure`, `import-reference-source`, `inspect-api-contract` | `method.md` §2 (tags) + §5 (reports) + templates | via REA |
 | Safe edge (near DRM / mods / backends) | `inspect-apk-signature`, `inspect-binary-hardening` | `docs/safe-edge.md`, `scripts/verify-apk-integrity.py` (tamper detection, expected-cert comparison) | via REA + script |
 | Universal miners | `inspect-pe-*`, `inspect-macho`, `analyze-javascript-application`, `inspect-python-pyc`, `inspect-artifact`, `compare-artifacts` | `scripts/pe-mine.py`, `scripts/macho-mine.py`, `scripts/js-mine.py`, `scripts/pyc-mine.py`, `scripts/archive-mine.py`, `scripts/diff-bin.py`; `scripts/quick-mine.py` routes every type | via REA + scripts |
-| Deep native analysis | `inspect-binary-*`, `disassemble-*`, `decompile-*`, `inspect-elf-*` | `scripts/native-mine.py`, `scripts/disasm-mine.py`, `scripts/ghidra-mine.py`; `docs/deep-analysis.md` | via REA (Ghidra) + scripts |
+| Deep native analysis | `inspect-binary-*`, `disassemble-*`, `decompile-*`, `inspect-elf-*`, `define-native-data-types`, `list-procedures` | `scripts/native-mine.py`, `scripts/disasm-mine.py`, `scripts/ghidra-mine.py`; `docs/deep-analysis.md`. `define-native-data-types` and `list-procedures` are Ghidra-provider ops — they need Ghidra 12.x (`rea config --set GHIDRA_INSTALL_DIR=<Ghidra 12.x>`); on this VM Ghidra 10.4 is rejected with `unsupported_version`, so both are documented, not live-run | via REA (Ghidra) + scripts |
 | Runtime (Frida) | `instrument-with-frida`, `list-frida-devices`, `list-frida-processes` | `scripts/frida-mine.py` (Frida 17, enumerate only) | via REA + script |
 | IL2CPP | `inspect-il2cpp-*` | `scripts/il2cpp-mine.py` + native analysis of libil2cpp.so | via REA + scripts |
 | Electron | `analyze-javascript-application`, `inspect-artifact` | `scripts/electron-mine.py`, `scripts/js-mine.py` | via REA + scripts |
@@ -77,9 +83,13 @@ Stamped **REA 6.10.1, checked 2026-11-29** from `rea --help` (220 entries),
 | HarmonyOS .hap | `project-harmony-application-graph`, `inspect-artifact` | `scripts/hap-mine.py` (package, version, abilities) | covered |
 | Kernel build config | `inspect-kernel-build-config/module` | `scripts/kernel-config-mine.py` (CONFIG_ counts) | covered |
 | Kernel module .modinfo | `inspect-kernel-build-config/module` | `scripts/modinfo-mine.py` (145 entries on real e1000e.ko, cross-checked vs system modinfo) | covered |
-| LabVIEW RSRC | REA labview-analysis guide (no LabVIEW needed) | `scripts/labview-mine.py` (RSRC header, vers 21.0, BDH/FPH heaps) | covered |
+| LabVIEW RSRC | `inspect-labview-artifact` (RSRC containers + LabVIEW-built PE) | `scripts/labview-mine.py` (RSRC header, vers 21.0, BDH/FPH heaps; PE-scan fallback finds the container inside a host PE — verified at offset 4096 in a test host; `.llb` member VIs are not opened) | covered |
+| Debian packages | `inspect-deb-package` | `scripts/deb-mine.py` (ar members, epoch-split version, relationships, md5sums cross-check, maintainer-script interpreters only; zstd tars via the `zstd` CLI; verified on the real 7zip 23.01 .deb: 3 ar members, 31 data entries, md5sums 19/19) | covered |
+| ESP-IDF NVS partitions | `inspect-esp-nvs` | `scripts/esp-nvs-mine.py` (pure Python; seeded-CRC32 page + entry + data checks; v2 BLOB_IDX reassembly; verified on a hand-built fixture: 2 pages, 6 entries, all CRCs valid, zero anomalies) | covered |
+| OCI image layouts | `inspect-oci-image-layout` | `scripts/oci-mine.py` (pure Python; no decompression, no registry; layout + index + config + layer digests recomputed; verified on a hand-built layout: 2 images, amd64 + arm64, both layer digests valid) | covered |
+| VS Code packages | `inspect-vsix-package` | `scripts/vsix-mine.py` (pure Python; both manifests, identity disagreements listed, activation events, contributes, entry SHA-256; verified on a hand-built fixture, including the Id disagreement `test.sample` vs `testpub.sample`) | covered |
 | GPU code objects | `inspect-gpu-code-objects` (no CUDA tools) | `scripts/gpu-mine.py` (PTX + fatbin + ELF sections) | covered |
-| SASS disassembly | `inspect-gpu-code-objects` — explicitly outside coverage ("SASS disassembly... remain outside coverage", gpu-code-objects.md:7; confirmed in `rea capabilities` + REA source) | neither has it — no command, no workflow, no code path in REA 6.10.1 produces SASS; our `gpu-mine.py` already covers what REA covers (CUBIN/PTX inventory) | **neither** |
+| SASS disassembly | `inspect-gpu-code-objects` — explicitly outside coverage ("SASS disassembly... remain outside coverage", gpu-code-objects.md:7; confirmed in `rea capabilities` + REA source) | neither has it — no command, no workflow, no code path in REA 6.10.1 produces SASS; no SASS command in the REA 7.0.0 list either (re-checked 2026-11-30); our `gpu-mine.py` already covers what REA covers (CUBIN/PTX inventory) | **neither** |
 | Mach-O function starts | `inspect-macho-function-starts` (ULEB128 starts + data-in-code) | `scripts/macho-mine.py` (starts + entries + owner mapping, verified on a hand-built ARM64 fixture; paging/coverage counters not implemented) | covered |
 | WeChat mini-program | REA wxapkg doc (container reader) | `scripts/wxapkg-mine.py` (V1 header, both index conventions, encrypted detection) | covered |
 | NTFS volumes | `inspect-ntfs-journal`, REA ntfs-metadata guide | `scripts/ntfs-mine.py` (real mkntfs image: 67 records, 3 files exact) | covered |
@@ -88,7 +98,7 @@ Stamped **REA 6.10.1, checked 2026-11-29** from `rea --help` (220 entries),
 | Rizin / Cutter engines | `inspect-jeb-client`, `cutter-command`, Ghidra/IDA/Kuna provider docs | `scripts/rizin-mine.py` (free Rizin 0.9.1 from upstream, 318 functions on /bin/ls); Cutter is the same engine's GUI | covered |
 | Hopper / IDA | `inspect-binary-*` (engines) | `scripts/hopper-mine.py` (own Hopper export) + `scripts/ida-mine.py` (own IDA export); Hopper runs on macOS 12+ **and** x86_64 Linux (REA installation.md) — our earlier "macOS-only" note was wrong | covered as BYO drivers |
 | JEB client | `inspect-jeb-client` (caller-started JEB MCP) | `scripts/jeb-mine.py` (drives caller-started JEB MCP, same as REA) | covered as BYO driver |
-| Meta / tooling | `analyze`, `capabilities`, `completions`, `doctor`, `guidance`, `guided-workflows`, `instructions`, `inspect`, `mcp`, `providers`, `search`, `setup`, `trace`, `trace-application-feature`, `uninstall`, `update` | README prerequisites + this map; run `rea doctor` when setup fails | via REA |
+| Meta / tooling | `analyze`, `capabilities`, `completions`, `config`, `doctor`, `guidance`, `guided-workflows`, `instructions`, `inspect`, `mcp`, `providers`, `search`, `setup`, `trace`, `trace-application-feature`, `uninstall`, `update` | README prerequisites + this map; `config/engines.yaml` is our bring-your-own-engine equivalent of `rea config`; run `rea doctor` when setup fails | via REA |
 | RL environments | `environment-build/compare/export/serve`, `describe-desktop-application-task`, `export-desktop-application` | `docs/rl-environments.md` (same workflow) + `scripts/rl-env-mine.py` (manifest validator) | covered |
 | Desktop capture | `capture-desktop-application`, `capture-native-ui-scenario`, `capture-electron-scenario`, `capture-process`, `observe-native-calls/ui`, `inspect-desktop-application*` | `method.md` §3 step 7 | via REA |
 | Generic static mining | — (no single REA command) | `scripts/static-mine.py` — any binary, counts-only evidence sheet | via script |
@@ -110,7 +120,14 @@ Re-run the audit when REA ships a new minor version:
 
 ```bash
 rea --help | grep -E '^  [a-z-]+' | awk '{print $1}' | sort > /tmp/rea-commands.txt
-wc -l /tmp/rea-commands.txt   # 220 on 6.10.1 (incl. flags)
+wc -l /tmp/rea-commands.txt   # 235 on 7.0.0 (incl. flags)
+```
+
+Or the stricter audit this repo ships:
+
+```bash
+python3 scripts/check-parity.py --rea <path-to-rea>
+# 219 commands on 7.0.0; exit 0 only when nothing is missing
 ```
 
 Any command with no row above is a hole — add the row before claiming

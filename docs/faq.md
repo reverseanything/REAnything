@@ -11,7 +11,7 @@ someone else's backend. REA refuses the same three things.
 ## Does this replace REA?
 
 No. It pairs with REA — the parallel rule. REA gives deep per-area
-evidence (Hopper/Ghidra/IDA, 206 commands); this repo gives the
+evidence (Hopper/Ghidra/IDA, 219 commands); this repo gives the
 triage, the method, and the rebuild plan, plus the gaps REA leaves
 (iOS IPA, live intercept, one-command triage). See
 `examples/rea-vs-us.md` for the same target through both tools.

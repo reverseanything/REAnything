@@ -6,6 +6,10 @@ REA README. REA is a fast-moving project — re-check its docs before
 treating a gap as permanent. If a gap closes upstream, delete its row here
 and use REA for it (see `docs/rea-coverage.md` for the full parity map).
 
+Re-checked against **REA 7.0.0 (2026-11-30)**: all 8 gaps still open;
+none closed upstream. The 7.0.0 audit added 8 new coverage rows to
+`docs/rea-coverage.md`, none of which touch these gaps.
+
 ## Corrections
 
 - **2026-11-29 (deep audit): Frida was wrongly listed here as missing.**

@@ -66,7 +66,7 @@ binary-analysis, firmware, electron, dotnet
    a command per job.
 3. **Method, not just tools** — waves, evidence tags, gap ranking,
    device verification. REA gives commands; we give the workflow.
-4. **206/206 parity, self-checked** — the claim is a script anyone can
+4. **219/219 parity, self-checked** — the claim is a script anyone can
    run, not a slogan.
 5. **The deep cuts REA stops short on** — real C# instead of CIL,
    full Solidity instead of selectors, Godot project recovery
