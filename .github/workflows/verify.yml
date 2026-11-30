@@ -50,7 +50,7 @@ jobs:
               plistlib.dump(info, f)
           "
           cd /tmp/TestApp && zip -qr /tmp/Test.ipa Payload
-          python3 scripts/ipa-mine.py /tmp/Test.ipa --keywords version
+          python3 "$GITHUB_WORKSPACE/scripts/ipa-mine.py" /tmp/Test.ipa --keywords version
 
       - name: One-command triage
         run: python3 scripts/quick-mine.py /bin/ls --out-dir /tmp/reports
